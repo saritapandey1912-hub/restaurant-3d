@@ -1,0 +1,372 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.is-loading,
+html.menu-open,
+html.modal-open {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Custom cursor active on fine pointer desktops only */
+@media (pointer: fine) {
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+ * FIXED WEBGL CANVAS & LIGHTWEIGHT FALLBACK
+ * ============================================================================ */
+#webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#webgl-fallback-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #1c130c 0%, #090807 68%);
+}
+
+html.webgl-fallback #webgl-canvas {
+  display: none;
+}
+
+html.webgl-fallback #webgl-fallback-bg {
+  display: block;
+}
+
+.fallback-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.42;
+  animation: fallbackFloat 18s ease-in-out infinite alternate;
+}
+
+.fallback-orb--amber {
+  width: 48vw;
+  height: 48vw;
+  top: -10vw;
+  right: -8vw;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+}
+
+.fallback-orb--copper {
+  width: 42vw;
+  height: 42vw;
+  bottom: -12vw;
+  left: -10vw;
+  background: radial-gradient(circle, var(--accent-copper) 0%, transparent 72%);
+  animation-delay: -6s;
+}
+
+@keyframes fallbackFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4vw, 4vh, 0) scale(1.12);
+  }
+}
+
+/* Main scroll layer sits above the fixed WebGL canvas */
+#smooth-content {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  width: 100%;
+}
+
+/* ============================================================================
+ * TYPOGRAPHY & SPLIT TEXT
+ * ============================================================================ */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Media frames: soft dark gradient placeholder while loading,
+   per-frame fallback to plain <img> if WebGL texture is unavailable */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1d1612 0%, #100c09 55%, #19120d 100%);
+}
+
+.media-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(240, 179, 106, 0.08) 48%,
+    transparent 76%
+  );
+  transform: translateX(-100%);
+  animation: mediaShimmer 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.media-frame.is-img-loaded::before {
+  display: none;
+}
+
+@keyframes mediaShimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: transform 0.9s var(--ease-expo), opacity 0.45s ease;
+}
+
+.media-frame.is-img-loaded img {
+  opacity: 1;
+}
+
+.media-frame:hover img {
+  transform: scale(1.04);
+}
+
+.hover-ripple-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hover-ripple-canvas.is-active {
+  opacity: 1;
+}
+
+/* ============================================================================
+ * BUTTONS
+ * ============================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.35s var(--ease-power3),
+    border-color 0.35s var(--ease-power3),
+    color 0.35s var(--ease-power3),
+    box-shadow 0.35s var(--ease-power3);
+  white-space: nowrap;
+}
+
+.btn--outline {
+  border: 1px solid var(--border-subtle);
+  background: rgba(18, 15, 13, 0.48);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+}
+
+.btn--outline:hover {
+  border-color: var(--accent-amber);
+  background: rgba(226, 135, 53, 0.14);
+}
+
+.btn--solid {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #090807;
+}
+
+.btn--solid:hover {
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+
+.btn--large {
+  padding: 1.05rem 2.1rem;
+  font-size: 0.92rem;
+}
+
+.btn--hero-cta {
+  padding: 1.35rem 2.9rem;
+  border: 1px solid var(--border-accent);
+  background: linear-gradient(135deg, rgba(226, 135, 53, 0.2), rgba(184, 93, 40, 0.1));
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  backdrop-filter: blur(12px);
+}
+
+.btn--hero-cta:hover {
+  background: var(--accent);
+  color: #090807;
+  box-shadow: 0 0 42px var(--accent-glow);
+}
+
+.magnetic-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * REDUCED MOTION SUPPORT
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .fallback-orb,
+  .scroll-hint__line i,
+  .sound-toggle.is-playing .sound-toggle__bars i {
+    animation: none !important;
+  }
+
+  .btn,
+  .media-frame img {
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+ * DEBUG OVERLAY (?debug)
+ * ============================================================================ */
+.debug-overlay {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 140;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(9, 8, 7, 0.86);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+  pointer-events: none;
+}

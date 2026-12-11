@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[RESTAURANT NAME] — Contemporary Fine Dining Experience</title>
+    <meta
+      name="description"
+      content="[RESTAURANT NAME] is a contemporary fine-dining restaurant celebrating open-fire craft, seasonal coastal fermentation, and immersive sensory tasting menus."
+    />
+    <meta name="theme-color" content="#090807" />
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:title" content="[RESTAURANT NAME] — Contemporary Fine Dining" />
+    <meta
+      property="og:description"
+      content="We serve flavours that feel like a story. Explore our seasonal tasting menu, culinary philosophy, and intimate dining room."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[RESTAURANT NAME] — Fine Dining" />
+    <meta
+      name="twitter:description"
+      content="Bold flavours, brought to life. Reserve a tasting table at [RESTAURANT NAME]."
+    />
+
+    <!-- Typography: Inter Tight + JetBrains Mono with graceful system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Replace placeholders before deployment) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "[RESTAURANT NAME]",
+        "servesCuisine": "Contemporary Fine Dining",
+        "priceRange": "$$$$",
+        "telephone": "+1-555-019-2834",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[124 Obsidian Alley, Culinary Quarter]",
+          "addressLocality": "[City]",
+          "postalCode": "00000"
+        },
+        "openingHours": ["We-Fr 18:00-23:00", "Sa-Su 17:30-23:30"]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- =================================================================== -->
+    <!-- 1. FIXED FULL-SCREEN WEBGL CANVAS (OR LIGHTWEIGHT FALLBACK BACKDROP) -->
+    <!-- =================================================================== -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+    <div id="webgl-fallback-bg" aria-hidden="true">
+      <div class="fallback-orb fallback-orb--amber"></div>
+      <div class="fallback-orb fallback-orb--copper"></div>
+      <div class="fallback-grain"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. PRELOADER (0 TO 100% + LOGO REVEAL)                               -->
+    <!-- =================================================================== -->
+    <div id="preloader" role="status" aria-live="polite" aria-label="Loading experience">
+      <div class="preloader__inner">
+        <div class="preloader__emblem" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+            <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" />
+            <circle
+              class="preloader__ring"
+              cx="40"
+              cy="40"
+              r="36"
+              stroke="var(--accent)"
+              stroke-width="1.5"
+              stroke-dasharray="226.2"
+              stroke-dashoffset="226.2"
+            />
+            <path d="M40 16 L46 40 L40 64 L34 40 Z" fill="var(--accent)" fill-opacity="0.85" />
+          </svg>
+        </div>
+        <p class="preloader__brand" data-brand-name>[RESTAURANT NAME]</p>
+        <div class="preloader__meta">
+          <span class="preloader__label">CURATING THE EXPERIENCE</span>
+          <span class="preloader__counter" id="preloader-counter">000%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. FULLSCREEN PAGE-TO-PAGE WIPE TRANSITION OVERLAY                   -->
+    <!-- =================================================================== -->
+    <div id="page-wipe" aria-hidden="true">
+      <div class="page-wipe__panel"></div>
+      <canvas id="transition-overlay"></canvas>
+      <div class="page-wipe__label" id="page-wipe-label">[RESTAURANT NAME]</div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. CUSTOM CURSOR (FLUID SAUCE / OIL BLOB, DESKTOP POINTERS ONLY)     -->
+    <!-- =================================================================== -->
+    <div id="custom-cursor" aria-hidden="true">
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring">
+        <span class="cursor__text"></span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 5. MINIMAL FIXED HEADER                                              -->
+    <!-- =================================================================== -->
+    <header class="site-header" id="site-header">
+      <a
+        href="#hero"
+        class="site-logo"
+        data-nav-target="#hero"
+        data-nav-title="Home"
+        data-cursor="expand"
+        data-cursor-text="TOP"
+      >
+        <span class="site-logo__mark" aria-hidden="true"></span>
+        <span class="site-logo__text" data-brand-name>[RESTAURANT NAME]</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="sound-toggle"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Toggle ambient restaurant audio"
+          data-cursor="expand"
+          data-cursor-text="SOUND"
+        >
+          <span class="sound-toggle__bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="sound-toggle__label" id="sound-toggle-label">Play Sound</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--outline magnetic-btn"
+          id="header-reserve-btn"
+          data-open-reserve
+          data-cursor="expand"
+          data-cursor-text="BOOK"
+        >
+          <span class="magnetic-btn__inner">Reserve a table</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--solid magnetic-btn"
+          id="menu-toggle-btn"
+          aria-expanded="false"
+          aria-controls="menu-overlay"
+          data-cursor="expand"
+          data-cursor-text="MENU"
+        >
+          <span class="magnetic-btn__inner">
+            <span class="menu-toggle__label">Menu</span>
+            <span class="menu-toggle__dots" aria-hidden="true"><i></i><i></i></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Right-Edge Chapter Navigation Rail (Desktop) -->
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Experience Chapters">
+      <a href="#hero" data-chapter-link="#hero" class="is-active" data-cursor="expand" data-cursor-text="01"><span>01 · Hero</span></a>
+      <a href="#intro" data-chapter-link="#intro" data-cursor="expand" data-cursor-text="02"><span>02 · Intro</span></a>
+      <a href="#dishes" data-chapter-link="#dishes" data-cursor="expand" data-cursor-text="03"><span>03 · Dishes</span></a>
+      <a href="#hearth-alchemy" data-chapter-link="#hearth-alchemy" data-cursor="expand" data-cursor-text="04"><span>04 · Alchemy</span></a>
+      <a href="#philosophy" data-chapter-link="#philosophy" data-cursor="expand" data-cursor-text="05"><span>05 · Philosophy</span></a>
+      <a href="#zero-gravity" data-chapter-link="#zero-gravity" data-cursor="expand" data-cursor-text="06"><span>06 · Zero-G</span></a>
+      <a href="#gallery" data-chapter-link="#gallery" data-cursor="expand" data-cursor-text="07"><span>07 · Gallery</span></a>
+      <a href="#cta" data-chapter-link="#cta" data-cursor="expand" data-cursor-text="08"><span>08 · Reserve</span></a>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- 6. FULLSCREEN MENU OVERLAY (STAGGERED TEXT REVEALS)                  -->
+    <!-- =================================================================== -->
+    <nav
+      id="menu-overlay"
+      class="menu-overlay"
+      aria-label="Primary Navigation"
+      aria-hidden="true"
+    >
+      <div class="menu-overlay__backdrop"></div>
+      <div class="menu-overlay__content">
+        <div class="menu-overlay__top">
+          <span class="eyebrow">NAVIGATION · [RESTAURANT NAME]</span>
+          <button
+            type="button"
+            class="btn btn--outline magnetic-btn"
+            id="menu-close-btn"
+            aria-label="Close navigation menu"
+            data-cursor="expand"
+            data-cursor-text="CLOSE"
+          >
+            <span class="magnetic-btn__inner">Close</span>
+          </button>
+        </div>
+
+        <ul class="menu-overlay__links" id="menu-links">
+          <li>
+            <a href="#hero" data-nav-target="#hero" data-nav-title="Home" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">01</span>
+              <span class="menu-link__text">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#intro" data-nav-target="#intro" data-nav-title="About" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">02</span>
+              <span class="menu-link__text">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#dishes" data-nav-target="#dishes" data-nav-title="Menu" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">03</span>
+              <span class="menu-link__text">Menu</span>
+            </a>
+          </li>
+          <li>
+            <a href="#gallery" data-nav-target="#gallery" data-nav-title="Gallery" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">04</span>
+              <span class="menu-link__text">Gallery</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cta" data-nav-target="#cta" data-nav-title="Reservations" data-open-reserve-after data-cursor="expand" data-cursor-text="BOOK">
+              <span class="menu-link__num">05</span>
+              <span class="menu-link__text">Reservations</span>
+            </a>
+          </li>
+          <li>
+            <a href="#footer" data-nav-target="#footer" data-nav-title="Contact" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">06</span>
+              <span class="menu-link__text">Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="menu-overlay__footer">
+          <div>
+            <span class="eyebrow">ADDRESS</span>
+            <p data-contact-address>[124 Obsidian Alley, Culinary Quarter]</p>
+          </div>
+          <div>
+            <span class="eyebrow">SERVICE HOURS</span>
+            <p>Wed–Sun · Evenings Only</p>
+          </div>
+          <div>
+            <span class="eyebrow">INQUIRIES</span>
+            <p data-contact-email>reservations@restaurant-placeholder.com</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- 7. MAIN SCROLLABLE CONTENT (7 CONTINUOUS SCENES)                     -->
+    <!-- =================================================================== -->
+    <main id="smooth-content">
+      <!-- SCENE 1: HERO -->
+      <section class="section section--hero" id="hero" data-scene="0">
+        <div class="container hero__container">
+          <div class="hero__top-meta">
+            <span class="eyebrow" id="hero-eyebrow">TASTING MENU · SEASON IV</span>
+            <span class="eyebrow hero__coords">LAT 40.7128° N · HEARTH 420° C</span>
+          </div>
+
+          <div class="hero__center">
+            <h1 class="hero__headline" id="hero-headline">
+              We serve flavours that feel like a story
+            </h1>
+            <p class="hero__subcopy" id="hero-subcopy">
+              An intimate dialogue between open fire, coastal fermentation, and rare botanicals—plated in seven sensory chapters.
+            </p>
+          </div>
+
+          <div class="hero__bottom">
+            <button
+              type="button"
+              class="play-reel-btn magnetic-btn"
+              id="play-reel-btn"
+              data-cursor="expand"
+              data-cursor-text="PLAY"
+            >
+              <span class="magnetic-btn__inner">
+                <span class="play-reel-btn__icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <polygon points="3,1.5 12.5,7 3,12.5" />
+                  </svg>
+                </span>
+                <span>Play Reel</span>
+              </span>
+            </button>
+
+            <div class="scroll-hint" aria-hidden="true">
+              <span class="scroll-hint__line"><i></i></span>
+              <span class="eyebrow" id="hero-scroll-hint">Scroll to explore</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: INTRO (WORD-BY-WORD REVEAL) -->
+      <section class="section section--intro" id="intro" data-scene="1">
+        <div class="container intro__container">
+          <span class="eyebrow" id="intro-eyebrow">01 · THE PROLOGUE</span>
+          <h2 class="intro__headline" id="intro-headline" data-split="words">
+            Bold flavours, brought to life
+          </h2>
+          <p class="intro__body" id="intro-body">
+            Every course begins in silence—charred bone, aged miso, wild saffron threads, and cold-pressed oils suspended at the edge of smoke and light.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 3: SIGNATURE DISHES (6 DISHES · HORIZONTAL ON DESKTOP / STACKED ON MOBILE) -->
+      <section class="section section--dishes" id="dishes" data-scene="2">
+        <div class="dishes__sticky-wrap" id="dishes-pin">
+          <div class="container dishes__header">
+            <div>
+              <span class="eyebrow" id="dishes-eyebrow">02 · SIGNATURE DISHES</span>
+              <h2 class="dishes__title" id="dishes-title">Six Courses in Motion</h2>
+            </div>
+            <p class="dishes__subtitle" id="dishes-subtitle">
+              Hover each plate to disturb the glaze. Scroll to glide across the tasting progression.
+            </p>
+          </div>
+
+          <div class="dishes__viewport">
+            <div class="dishes__track" id="dishes-track">
+              <!-- Populated dynamically from src/config/restaurant.js -->
+            </div>
+          </div>
+
+          <div class="container dishes__progress" aria-hidden="true">
+            <span class="eyebrow" id="dish-active-label">01 / 06 · FIRST LIGHT</span>
+            <div class="dishes__progress-bar">
+              <div class="dishes__progress-fill" id="dishes-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3.5: THE HEARTH & ALCHEMY (260VH PINNED 3D EXPLODING DISH) -->
+      <section class="section section--alchemy" id="hearth-alchemy" aria-label="The Hearth and Alchemy">
+        <div class="alchemy__pin" id="alchemy-pin">
+          <div class="container alchemy__overlay">
+            <div class="alchemy__top">
+              <span class="eyebrow">02.5 · CULINARY ALCHEMY</span>
+              <span class="eyebrow alchemy__counter" id="alchemy-counter">01 / 03</span>
+            </div>
+
+            <div class="alchemy__content">
+              <h2 class="alchemy__headline" id="alchemy-headline" data-split="words">
+                Fire, Time &amp; Spice
+              </h2>
+
+              <div class="alchemy__chapters">
+                <article class="alchemy__chapter is-active" data-alchemy-chapter="0">
+                  <span class="eyebrow">I · IGNITION</span>
+                  <p>White oak embers kissed by cold-pressed saffron oil and charred bone reduction.</p>
+                </article>
+                <article class="alchemy__chapter" data-alchemy-chapter="1">
+                  <span class="eyebrow">II · SUSPENSION</span>
+                  <p>Aromatics, roasted peppercorns, and citrus zest orbiting in warm rising smoke.</p>
+                </article>
+                <article class="alchemy__chapter" data-alchemy-chapter="2">
+                  <span class="eyebrow">III · CONVERGENCE</span>
+                  <p>Five suspended elements settling cleanly onto hand-thrown dark stoneware.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="alchemy__progress-bar" aria-hidden="true">
+              <div class="alchemy__progress-fill" id="alchemy-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: OUR PHILOSOPHY (ROTATING 3D PLATE + GPU SPICE SWIRL) -->
+      <section class="section section--philosophy" id="philosophy" data-scene="3">
+        <div class="container philosophy__container">
+          <div class="philosophy__content">
+            <span class="eyebrow" id="philosophy-eyebrow">03 · OUR PHILOSOPHY</span>
+            <h2 class="philosophy__headline" id="philosophy-headline" data-split="words">
+              Where simple ingredients become unforgettable experiences
+            </h2>
+            <p class="philosophy__body" id="philosophy-body">
+              We treat fire as an instrument and time as a seasoning. By stripping away noise until only terroir, texture, and warmth remain, each plate becomes a quiet ritual shared around our open kitchen.
+            </p>
+
+            <dl class="philosophy__pillars" id="philosophy-pillars">
+              <!-- Populated from src/config/restaurant.js -->
+            </dl>
+
+            <div class="particle-controls" role="group" aria-label="3D Spice Cloud Mode">
+              <span class="eyebrow">3D CLOUD MODE</span>
+              <div class="particle-controls__pills">
+                <button type="button" class="pc-pill is-active" data-particle-mode="auto" aria-pressed="true" data-cursor="expand">Auto</button>
+                <button type="button" class="pc-pill" data-particle-mode="crest" aria-pressed="false" data-cursor="expand">Crest</button>
+                <button type="button" class="pc-pill" data-particle-mode="vortex" aria-pressed="false" data-cursor="expand">Vortex</button>
+                <button type="button" class="pc-pill" data-particle-mode="burst" aria-pressed="false" data-cursor="expand">Burst</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4.5: THE ZERO-GRAVITY KITCHEN (300VH PINNED SIGNATURE SCENE) -->
+      <section class="section section--zero-gravity" id="zero-gravity" data-scene="4">
+        <div class="zero-g__pin" id="zero-g-pin">
+          <div class="zero-g__fallback" id="zero-g-fallback" aria-hidden="true">
+            <img
+              id="zero-g-fallback-img"
+              src="./images/zero-gravity-fallback.jpg"
+              alt="Steaming stoneware bowl suspended in dark obsidian space"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="container zero-g__overlay">
+            <div class="zero-g__top">
+              <span class="eyebrow">04 · THE ZERO-GRAVITY KITCHEN</span>
+              <div class="zero-g__loader" id="zero-g-loader" aria-live="polite" hidden>
+                <span class="eyebrow" id="zero-g-loader-text">PREPARING ORBIT · 0%</span>
+              </div>
+            </div>
+
+            <div class="zero-g__center">
+              <h2 class="zero-g__headline" id="zero-g-headline" data-split="words">
+                Taste beyond gravity.
+              </h2>
+              <p class="zero-g__hint" id="zero-g-hint">
+                Move to drift ingredients &middot; Click anywhere to burst spices
+              </p>
+            </div>
+
+            <!-- Shown when hovering the astronaut's glowing hero plate -->
+            <div class="chef-special-hud" id="chef-special-hud" aria-hidden="true">
+              <span class="eyebrow">CHEF'S SPECIAL</span>
+              <p class="chef-special-hud__title">Saffron &amp; Ember Tasting Plate</p>
+              <button
+                type="button"
+                class="btn btn--solid magnetic-btn"
+                data-open-reserve
+                data-cursor="expand"
+                data-cursor-text="BOOK"
+              >
+                <span class="magnetic-btn__inner">Reserve a table</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="zero-g__flash" id="zero-g-flash" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: AMBIENCE / GALLERY (PARALLAX + GLSL HOVER RIPPLE) -->
+      <section class="section section--gallery" id="gallery" data-scene="4">
+        <div class="container">
+          <div class="gallery__header">
+            <div>
+              <span class="eyebrow" id="gallery-eyebrow">04 · AMBIENCE &amp; SPACE</span>
+              <h2 class="gallery__title" id="gallery-title">Architecture of Warmth</h2>
+            </div>
+            <p class="gallery__subtitle" id="gallery-subtitle">
+              Charred cedar, hand-troweled lime plaster, brushed copper, and candlelight tuned to linger.
+            </p>
+          </div>
+
+          <div class="gallery__grid" id="gallery-grid">
+            <!-- Populated from src/config/restaurant.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: CTA -->
+      <section class="section section--cta" id="cta" data-scene="5">
+        <div class="container cta__container">
+          <span class="eyebrow" id="cta-eyebrow">05 · RESERVATIONS</span>
+          <h2 class="cta__headline" id="cta-headline" data-split="words">
+            Ready for a table?
+          </h2>
+          <p class="cta__subcopy" id="cta-subcopy">
+            Tasting tables release on the first of each month at 10:00 AM.
+          </p>
+          <div class="cta__actions">
+            <button
+              type="button"
+              class="btn btn--hero-cta magnetic-btn"
+              id="cta-reserve-btn"
+              data-open-reserve
+              data-cursor="expand"
+              data-cursor-text="RESERVE"
+            >
+              <span class="magnetic-btn__inner">Reserve a Table</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline magnetic-btn"
+              id="rain-ingredients-btn"
+              data-cursor="expand"
+              data-cursor-text="DROP"
+            >
+              <span class="magnetic-btn__inner">Rain 3D Ingredients</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: FOOTER -->
+      <footer class="section section--footer" id="footer" data-scene="6">
+        <div class="container footer__container">
+          <div class="footer__top">
+            <div class="footer__brand-col">
+              <span class="eyebrow">THE DINING ROOM</span>
+              <h2 class="footer__brand" data-brand-name>[RESTAURANT NAME]</h2>
+              <p class="footer__tagline" id="footer-tagline">
+                Contemporary Hearth &amp; Tasting Experience
+              </p>
+              <button
+                type="button"
+                class="btn btn--solid btn--large magnetic-btn"
+                data-open-reserve
+                data-cursor="expand"
+                data-cursor-text="BOOK"
+              >
+                <span class="magnetic-btn__inner">Reserve a Table</span>
+              </button>
+            </div>
+
+            <div class="footer__grid">
+              <div class="footer__block">
+                <span class="eyebrow">ADDRESS</span>
+                <p id="footer-address-1">[124 Obsidian Alley, Culinary Quarter]</p>
+                <p id="footer-address-2" class="muted">[City, State 00000 · Valet Available]</p>
+              </div>
+
+              <div class="footer__block">
+                <span class="eyebrow">OPENING HOURS</span>
+                <ul class="footer__hours" id="footer-hours"></ul>
+              </div>
+
+              <div class="footer__block">
+                <span class="eyebrow">CONTACT</span>
+                <p><a id="footer-phone" href="tel:+15550192834" data-cursor="expand">+1 (555) 019-2834</a></p>
+                <p>
+                  <a
+                    id="footer-email"
+                    href="mailto:reservations@restaurant-placeholder.com"
+                    data-cursor="expand"
+                  >
+                    reservations@restaurant-placeholder.com
+                  </a>
+                </p>
+                <div class="footer__socials" id="footer-socials"></div>
+              </div>
+
+              <div class="footer__block footer__block--newsletter">
+                <span class="eyebrow">SEASONAL DISPATCH</span>
+                <p class="muted">Receive tasting menu releases and cellar evenings.</p>
+                <form class="newsletter-form" id="newsletter-form" novalidate>
+                  <label for="newsletter-email" class="sr-only">Email address</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                    autocomplete="email"
+                  />
+                  <button
+                    type="submit"
+                    class="btn btn--outline"
+                    data-cursor="expand"
+                    data-cursor-text="JOIN"
+                  >
+                    Join
+                  </button>
+                </form>
+                <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer__bottom">
+            <p class="muted">&copy; <span id="footer-year">2026</span> <span data-brand-name>[RESTAURANT NAME]</span>. All rights reserved.</p>
+            <button
+              type="button"
+              class="back-to-top"
+              data-nav-target="#hero"
+              data-nav-title="Top"
+              data-cursor="expand"
+              data-cursor-text="TOP"
+            >
+              Back to Top &uarr;
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 8. FULLSCREEN PLAY REEL MODAL (VIDEO + CANVAS REEL FALLBACK)         -->
+    <!-- =================================================================== -->
+    <div
+      class="modal"
+      id="reel-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reel-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal__backdrop" data-close-reel></div>
+      <div class="modal__frame modal__frame--reel">
+        <div class="modal__header">
+          <span class="eyebrow" id="reel-modal-title">SEASON IV · CULINARY FILM REEL</span>
+          <button
+            type="button"
+            class="btn btn--outline magnetic-btn"
+            id="reel-close-btn"
+            data-close-reel
+            data-cursor="expand"
+            data-cursor-text="CLOSE"
+          >
+            <span class="magnetic-btn__inner">Close Reel</span>
+          </button>
+        </div>
+        <div class="reel-stage">
+          <video id="reel-video" class="reel-stage__media" playsinline controls hidden></video>
+          <canvas id="reel-fallback-canvas" class="reel-stage__media"></canvas>
+          <div class="reel-stage__caption">
+            <span class="eyebrow">OPEN FIRE · FERMENTATION · BOTANICALS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 9. RESERVATION DRAWER MODAL                                          -->
+    <!-- =================================================================== -->
+    <div
+      class="modal"
+      id="reserve-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reserve-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal__backdrop" data-close-reserve></div>
+      <div class="modal__frame modal__frame--reserve">
+        <div class="modal__header">
+          <div>
+            <span class="eyebrow">TABLE RESERVATIONS</span>
+            <h2 class="modal__title" id="reserve-modal-title">Book Your Evening</h2>
+          </div>
+          <button
+            type="button"
+            class="btn btn--outline magnetic-btn"
+            id="reserve-close-btn"
+            data-close-reserve
+            data-cursor="expand"
+            data-cursor-text="CLOSE"
+          >
+            <span class="magnetic-btn__inner">Close</span>
+          </button>
+        </div>
+
+        <form class="reserve-form" id="reserve-form" novalidate>
+          <div class="reserve-form__grid">
+            <div class="field">
+              <label for="res-guests">Guests</label>
+              <select id="res-guests" name="guests">
+                <option value="2">2 Guests · Counter</option>
+                <option value="4">4 Guests · Dining Room</option>
+                <option value="6">6 Guests · Chef's Table</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-date">Date</label>
+              <input id="res-date" type="date" name="date" required />
+            </div>
+            <div class="field">
+              <label for="res-seating">Seating</label>
+              <select id="res-seating" name="seating">
+                <option value="18:30">18:30 · First Seating</option>
+                <option value="20:45">20:45 · Late Hearth</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="res-menu">Experience</label>
+              <select id="res-menu" name="menu">
+                <option value="tasting">7-Course Seasonal Tasting</option>
+                <option value="pairing">Tasting + Cellar Pairing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="reserve-form__grid">
+            <div class="field">
+              <label for="res-name">Full Name</label>
+              <input id="res-name" type="text" name="name" placeholder="Guest Name" required />
+            </div>
+            <div class="field">
+              <label for="res-email">Email</label>
+              <input id="res-email" type="email" name="email" placeholder="guest@example.com" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="res-notes">Dietary Notes (Optional)</label>
+            <input id="res-notes" type="text" name="notes" placeholder="Allergies or celebration notes" />
+          </div>
+
+          <div class="reserve-form__actions">
+            <button
+              type="submit"
+              class="btn btn--solid btn--large magnetic-btn"
+              data-cursor="expand"
+              data-cursor-text="CONFIRM"
+            >
+              <span class="magnetic-btn__inner">Confirm Placeholder Request</span>
+            </button>
+            <p class="reserve-status" id="reserve-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tiny Performance Debug Overlay (?debug) -->
+    <div id="debug-overlay" class="debug-overlay" hidden aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

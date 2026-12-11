@@ -1,0 +1,39 @@
+/* ============================================================================
+ * DESIGN TOKENS — DARK EDITORIAL / WARM HEARTH PALETTE
+ * ============================================================================ */
+
+:root {
+  /* Base & Surfaces */
+  --bg-obsidian: #090807;
+  --bg-charcoal: #12100e;
+  --bg-surface: rgba(20, 17, 15, 0.72);
+  --bg-surface-strong: rgba(18, 15, 13, 0.92);
+
+  /* Warm Accents (Saffron / Amber / Copper) */
+  --accent: #e28735;
+  --accent-amber: #f0b36a;
+  --accent-copper: #b85d28;
+  --accent-glow: rgba(226, 135, 53, 0.24);
+
+  /* Typography & Ink (WCAG AA compliant contrast on #090807) */
+  --text-primary: #f3ede4;
+  --text-secondary: #c9bfb2;
+  --text-muted: #988e82;
+
+  /* Borders */
+  --border-subtle: rgba(243, 237, 228, 0.12);
+  --border-accent: rgba(226, 135, 53, 0.42);
+
+  /* Font Stacks */
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Easing & Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power3: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --header-h: 80px;
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
