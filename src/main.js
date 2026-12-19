@@ -8,37 +8,37 @@ import {
   initCardTilt,
   initLazyImages,
   initMagneticButtons,
+  isMobileViewport,
   populateContent,
+  prefersReducedMotion,
   splitHeadlineWords,
 } from './utils/dom.js';
 import { Preloader } from './ui/Preloader.js';
 import { CustomCursor } from './ui/CustomCursor.js';
 import { ScrollChoreography } from './ui/ScrollChoreography.js';
 import { AmbientAudio } from './audio/AmbientAudio.js';
-import {
-  initMenuOverlay,
-  initReelModal,
-  initReserveAndNewsletter,
-} from './utils/transitions.js';
+import { initAppointmentForm, initMenuOverlay } from './utils/transitions.js';
 import { WebGLWorld } from './webgl/WebGLWorld.js';
 
 async function bootstrap() {
-  // 1. Hydrate DOM from src/config/restaurant.js placeholders
+  // 1. Hydrate dental clinic copy, treatments, doctor & clinic placeholders
   populateContent();
   splitHeadlineWords();
   initLazyImages();
 
-  // 2. Initialize WebGL world or lightweight CSS fallback
+  // 2. Mobile-first rule: bypass heavy WebGL on phones / touch viewports or reduced motion
   const canvas = document.getElementById('webgl-canvas');
-  let webglWorld = null;
+  const shouldUseLightweightFallback =
+    !canvas || isMobileViewport() || !detectWebGLSupport() || prefersReducedMotion();
 
+  let webglWorld = null;
   const initScenePromise = (async () => {
-    if (canvas && detectWebGLSupport()) {
+    if (!shouldUseLightweightFallback) {
       try {
         webglWorld = new WebGLWorld(canvas);
         await webglWorld.init();
       } catch (err) {
-        console.warn('[WebGL] Falling back to lightweight CSS atmosphere:', err);
+        console.warn('[WebGL] Switching to lightweight CSS fallback:', err);
         document.documentElement.classList.add('webgl-fallback');
         webglWorld = null;
       }
@@ -47,11 +47,11 @@ async function bootstrap() {
     }
   })();
 
-  // 3. Run Preloader (0 -> 100%) until 3D scene is ready
+  // 3. Run smooth Preloader (0 -> 100%)
   const preloader = new Preloader();
   await preloader.run(initScenePromise);
 
-  // 4. Initialize smooth scroll choreography, audio, cursor, and modals
+  // 4. Initialize smooth scroll choreography, sound controller (off by default), cursor, & forms
   const customCursor = new CustomCursor();
   const choreography = new ScrollChoreography(webglWorld, customCursor);
   choreography.init();
@@ -59,16 +59,9 @@ async function bootstrap() {
   new AmbientAudio();
   initMagneticButtons();
   initCardTilt();
-  initReelModal();
-
-  document.getElementById('rain-ingredients-btn')?.addEventListener('click', () => {
-    webglWorld?.physicsPlayground?.rainMore();
-  });
-
-  const { openReserveModal } = initReserveAndNewsletter();
+  initAppointmentForm();
   initMenuOverlay({
     scrollToSection: (selector) => choreography.scrollToSection(selector),
-    openReserveModal,
   });
 }
 

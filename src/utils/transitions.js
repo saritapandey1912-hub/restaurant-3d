@@ -1,7 +1,6 @@
 import gsap from 'gsap';
-import { RESTAURANT_CONFIG } from '../config/restaurant.js';
+import { CLINIC_CONFIG } from '../config/clinic.js';
 import { prefersReducedMotion } from './dom.js';
-import { ProceduralReelPlayer } from './proceduralMedia.js';
 import { TransitionWipeGL } from '../webgl/TransitionWipeGL.js';
 
 let wipeGL = null;
@@ -17,7 +16,7 @@ function getWipeGL() {
 }
 
 /**
- * Fullscreen Fluid Sauce-Pour / Smoke-Sweep Shader Wipe Transition
+ * Fullscreen Aqua / Navy Wave Wipe Transition
  */
 export function runPageWipe(label, onMidpoint) {
   const wipe = document.getElementById('page-wipe');
@@ -29,17 +28,13 @@ export function runPageWipe(label, onMidpoint) {
     return;
   }
 
-  if (textEl) textEl.textContent = label || RESTAURANT_CONFIG.name;
+  if (textEl) textEl.textContent = label || CLINIC_CONFIG.name;
 
   const glWipe = getWipeGL();
   const useGL = Boolean(glWipe && glWipe.isReady());
   const state = { progress: 0, dir: 1, t: 0 };
 
-  if (useGL) {
-    panel.style.display = 'none';
-  } else {
-    panel.style.display = '';
-  }
+  panel.style.display = useGL ? 'none' : '';
 
   const tl = gsap.timeline({
     onStart: () => {
@@ -58,32 +53,32 @@ export function runPageWipe(label, onMidpoint) {
 
   if (useGL) {
     tl.set(textEl, { opacity: 0, y: 12 })
-      .to(state, { progress: 1, duration: 0.48, ease: 'expo.inOut' })
-      .to(textEl, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, '-=0.18')
+      .to(state, { progress: 1, duration: 0.44, ease: 'expo.inOut' })
+      .to(textEl, { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out' }, '-=0.16')
       .add(() => {
         onMidpoint?.();
         state.dir = -1;
       })
-      .to(textEl, { opacity: 0, y: -12, duration: 0.22, ease: 'power3.in' }, '+=0.08')
-      .to(state, { progress: 0, duration: 0.52, ease: 'expo.inOut' }, '-=0.05');
+      .to(textEl, { opacity: 0, y: -12, duration: 0.2, ease: 'power3.in' }, '+=0.06')
+      .to(state, { progress: 0, duration: 0.48, ease: 'expo.inOut' }, '-=0.05');
   } else {
     tl.set(panel, { transformOrigin: 'bottom center', scaleY: 0 })
       .set(textEl, { opacity: 0, y: 12 })
-      .to(panel, { scaleY: 1, duration: 0.45, ease: 'expo.inOut' })
-      .to(textEl, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, '-=0.18')
+      .to(panel, { scaleY: 1, duration: 0.42, ease: 'expo.inOut' })
+      .to(textEl, { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out' }, '-=0.16')
       .add(() => {
         onMidpoint?.();
       })
-      .to(textEl, { opacity: 0, y: -12, duration: 0.22, ease: 'power3.in' }, '+=0.08')
+      .to(textEl, { opacity: 0, y: -12, duration: 0.2, ease: 'power3.in' }, '+=0.06')
       .set(panel, { transformOrigin: 'top center' })
-      .to(panel, { scaleY: 0, duration: 0.5, ease: 'expo.inOut' }, '-=0.05');
+      .to(panel, { scaleY: 0, duration: 0.46, ease: 'expo.inOut' }, '-=0.05');
   }
 }
 
 /**
- * Fullscreen Menu Overlay with Staggered Link Reveals
+ * Fullscreen Menu Overlay & Navigation
  */
-export function initMenuOverlay({ scrollToSection, openReserveModal }) {
+export function initMenuOverlay({ scrollToSection }) {
   const overlay = document.getElementById('menu-overlay');
   const backdrop = overlay?.querySelector('.menu-overlay__backdrop');
   const toggleBtn = document.getElementById('menu-toggle-btn');
@@ -119,7 +114,7 @@ export function initMenuOverlay({ scrollToSection, openReserveModal }) {
         yPercent: 0,
         opacity: 1,
         duration: 0.72,
-        stagger: 0.055,
+        stagger: 0.05,
         ease: 'expo.out',
         delay: 0.08,
       }
@@ -128,7 +123,7 @@ export function initMenuOverlay({ scrollToSection, openReserveModal }) {
       gsap.fromTo(
         footerEl,
         { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.55, delay: 0.35, ease: 'power3.out' }
+        { opacity: 1, y: 0, duration: 0.5, delay: 0.3, ease: 'power3.out' }
       );
     }
   };
@@ -152,14 +147,14 @@ export function initMenuOverlay({ scrollToSection, openReserveModal }) {
     gsap.to(linkEls, {
       yPercent: -60,
       opacity: 0,
-      duration: 0.3,
+      duration: 0.28,
       stagger: 0.02,
       ease: 'power3.in',
     });
     gsap.to(backdrop, {
       opacity: 0,
-      duration: 0.38,
-      delay: 0.12,
+      duration: 0.36,
+      delay: 0.1,
       ease: 'power3.inOut',
       onComplete: finish,
     });
@@ -172,146 +167,77 @@ export function initMenuOverlay({ scrollToSection, openReserveModal }) {
     if (e.key === 'Escape' && isOpen) closeMenu();
   });
 
-  // Handle all `[data-nav-target]` clicks (header logo, menu links, back-to-top)
   document.querySelectorAll('[data-nav-target]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const target = el.dataset.navTarget;
-      const title = el.dataset.navTitle || RESTAURANT_CONFIG.name;
-      const shouldOpenReserve = el.hasAttribute('data-open-reserve-after');
+      const title = el.dataset.navTitle || CLINIC_CONFIG.name;
+      const wasMenuOpen = isOpen;
 
       closeMenu(true);
-      runPageWipe(title, () => {
+      if (wasMenuOpen) {
+        runPageWipe(title, () => {
+          scrollToSection(target);
+        });
+      } else {
         scrollToSection(target);
-        if (shouldOpenReserve) {
-          setTimeout(() => openReserveModal(), 360);
-        }
-      });
+      }
     });
   });
 }
 
 /**
- * Play Reel Modal (Real MP4 video or 60fps procedural culinary film)
+ * Netlify Forms Progressive Appointment Submission
  */
-export function initReelModal() {
-  const modal = document.getElementById('reel-modal');
-  const openBtn = document.getElementById('play-reel-btn');
-  const videoEl = document.getElementById('reel-video');
-  const canvasEl = document.getElementById('reel-fallback-canvas');
+export function initAppointmentForm() {
+  const form = document.getElementById('appointment-form');
+  const statusEl = document.getElementById('booking-status');
+  const submitBtn = document.getElementById('booking-submit-btn');
 
-  if (!modal || !openBtn) return;
+  if (!form) return;
 
-  const proceduralPlayer = canvasEl ? new ProceduralReelPlayer(canvasEl) : null;
-
-  const openModal = () => {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('modal-open');
-
-    const videoUrl = RESTAURANT_CONFIG.hero.reelVideoUrl;
-    if (videoUrl && videoEl) {
-      videoEl.hidden = false;
-      if (canvasEl) canvasEl.hidden = true;
-      if (videoEl.src !== videoUrl) videoEl.src = videoUrl;
-      videoEl.play().catch(() => {});
-    } else if (proceduralPlayer) {
-      if (videoEl) videoEl.hidden = true;
-      if (canvasEl) canvasEl.hidden = false;
-      proceduralPlayer.start();
-    }
-  };
-
-  const closeModal = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('modal-open');
-    if (videoEl) {
-      videoEl.pause();
-    }
-    proceduralPlayer?.stop();
-  };
-
-  openBtn.addEventListener('click', openModal);
-  modal.querySelectorAll('[data-close-reel]').forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
-  });
-}
-
-/**
- * Reservation Drawer Modal & Newsletter Form
- */
-export function initReserveAndNewsletter() {
-  const modal = document.getElementById('reserve-modal');
-  const form = document.getElementById('reserve-form');
-  const statusEl = document.getElementById('reserve-status');
-  const dateInput = document.getElementById('res-date');
-
-  if (dateInput && !dateInput.value) {
-    const tomorrow = new Date(Date.now() + 86400000);
-    dateInput.value = tomorrow.toISOString().split('T')[0];
-  }
-
-  const openModal = () => {
-    if (!modal) return;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('modal-open');
-  };
-
-  const closeModal = () => {
-    if (!modal) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('modal-open');
-  };
-
-  document.querySelectorAll('[data-open-reserve]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal());
-  });
-
-  modal?.querySelectorAll('[data-close-reserve]').forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
-  });
-
-  form?.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    const guestName = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    if (!guestName || !email.includes('@')) {
-      if (statusEl) statusEl.textContent = 'Please enter your name and a valid email address.';
+    const formData = new FormData(form);
+    const patientName = String(formData.get('name') || '').trim();
+    const phone = String(formData.get('phone') || '').trim();
+
+    if (!patientName || phone.replace(/[^\d]/g, '').length < 8) {
+      if (statusEl) {
+        statusEl.textContent = 'Please enter your name and a valid phone number.';
+      }
       return;
     }
-    if (statusEl) {
-      statusEl.textContent = `Placeholder request logged for ${guestName} (${data.get('guests')} guests on ${data.get('date')} at ${data.get('seating')}). Connect your booking API in src/utils/transitions.js.`;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) statusEl.textContent = 'Sending appointment request...';
+
+    try {
+      const encoded = new URLSearchParams(formData).toString();
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encoded,
+      });
+
+      if (response.ok) {
+        if (statusEl) {
+          statusEl.textContent = `Thank you, ${patientName}. Your request for ${formData.get('treatment')} (${formData.get('preferred-time')}) has been submitted.`;
+        }
+        form.reset();
+      } else {
+        // Expected when previewed on non-Netlify static hosts (e.g. GitHub Pages / Vite dev)
+        if (statusEl) {
+          statusEl.textContent = `Appointment details validated for ${patientName} (${formData.get('treatment')}). Deploy this site to Netlify to receive live Netlify Forms submissions.`;
+        }
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.textContent =
+          'Unable to reach form endpoint right now. Please reach us directly via WhatsApp or phone.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
-
-  // Footer newsletter
-  const newsForm = document.getElementById('newsletter-form');
-  const newsStatus = document.getElementById('newsletter-status');
-  newsForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const emailInput = document.getElementById('newsletter-email');
-    const val = emailInput?.value.trim() || '';
-    if (!val.includes('@')) {
-      if (newsStatus) newsStatus.textContent = 'Please enter a valid email address.';
-      return;
-    }
-    if (newsStatus) {
-      newsStatus.textContent = `Subscribed ${val} to seasonal tasting dispatches (demo).`;
-    }
-    newsForm.reset();
-  });
-
-  return { openReserveModal: openModal };
 }

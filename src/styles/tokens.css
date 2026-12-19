@@ -1,28 +1,29 @@
 /* ============================================================================
- * DESIGN TOKENS — DARK EDITORIAL / WARM HEARTH PALETTE
+ * DESIGN TOKENS — DEEP NAVY (#0B1220) & AQUA (#4FD1C5) CLINICAL EDITORIAL
  * ============================================================================ */
 
 :root {
   /* Base & Surfaces */
-  --bg-obsidian: #090807;
-  --bg-charcoal: #12100e;
-  --bg-surface: rgba(20, 17, 15, 0.72);
-  --bg-surface-strong: rgba(18, 15, 13, 0.92);
+  --bg-obsidian: #0b1220;
+  --bg-navy-deep: #070d18;
+  --bg-charcoal: #101a2e;
+  --bg-surface: rgba(16, 26, 46, 0.74);
+  --bg-surface-strong: rgba(13, 22, 39, 0.94);
 
-  /* Warm Accents (Saffron / Amber / Copper) */
-  --accent: #e28735;
-  --accent-amber: #f0b36a;
-  --accent-copper: #b85d28;
-  --accent-glow: rgba(226, 135, 53, 0.24);
+  /* Accents (Calm Clinical Aqua) */
+  --accent: #4fd1c5;
+  --accent-amber: #81e6d9;
+  --accent-copper: #2c7a7b;
+  --accent-glow: rgba(79, 209, 197, 0.25);
 
-  /* Typography & Ink (WCAG AA compliant contrast on #090807) */
-  --text-primary: #f3ede4;
-  --text-secondary: #c9bfb2;
-  --text-muted: #988e82;
+  /* Typography & Ink (High contrast on #0B1220) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #b7c5d6;
+  --text-muted: #7f91a8;
 
   /* Borders */
-  --border-subtle: rgba(243, 237, 228, 0.12);
-  --border-accent: rgba(226, 135, 53, 0.42);
+  --border-subtle: rgba(241, 245, 249, 0.12);
+  --border-accent: rgba(79, 209, 197, 0.42);
 
   /* Font Stacks */
   --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -33,7 +34,7 @@
   --ease-power3: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
-  --header-h: 80px;
-  --container-max: 1400px;
+  --header-h: 76px;
+  --container-max: 1360px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }

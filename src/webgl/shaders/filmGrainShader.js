@@ -1,6 +1,6 @@
 /**
  * Custom GLSL Post-Processing Shader:
- * Subtle Depth-of-Field Bokeh Blur + Animated Film Grain + Warm Vignette
+ * Subtle Depth-of-Field Bokeh Blur + Animated Film Grain + Navy Vignette
  */
 export const FilmGrainShader = {
   uniforms: {

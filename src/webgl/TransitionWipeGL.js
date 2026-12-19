@@ -1,8 +1,8 @@
 /**
- * Dedicated Fullscreen WebGL Fluid Wipe Transition (`#transition-overlay`)
+ * Dedicated Fullscreen WebGL Fluid Veil Wipe Transition (`#transition-overlay`)
  * ----------------------------------------------------------------------------
- * Renders an organic liquid sauce-pour / smoke-sweep fbm shader across the
- * screen during section/page transitions, with zero Three.js overhead.
+ * Renders an organic deep-navy and aqua wave wipe across the screen during
+ * section transitions.
  */
 export class TransitionWipeGL {
   constructor(canvas) {
@@ -75,9 +75,9 @@ export class TransitionWipeGL {
         float mask = 1.0 - smoothstep(threshold - 0.08, threshold + 0.04, front);
         float edgeGlow = smoothstep(threshold - 0.14, threshold - 0.02, front) * mask;
 
-        vec3 baseColor = vec3(0.055, 0.045, 0.04); // warm obsidian reduction
-        vec3 saffronEdge = vec3(0.89, 0.53, 0.21); // glowing saffron/amber pour edge
-        vec3 col = mix(baseColor, saffronEdge, edgeGlow * 0.72);
+        vec3 baseColor = vec3(0.043, 0.071, 0.125); // deep navy #0B1220
+        vec3 aquaEdge = vec3(0.310, 0.820, 0.773);  // calm aqua #4FD1C5
+        vec3 col = mix(baseColor, aquaEdge, edgeGlow * 0.65);
 
         gl_FragColor = vec4(col, mask);
       }

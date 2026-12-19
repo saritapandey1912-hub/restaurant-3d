@@ -9,7 +9,7 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -44,7 +44,8 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -57,13 +58,14 @@ button {
 
 img,
 video,
-canvas {
+canvas,
+iframe {
   display: block;
   max-width: 100%;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-amber);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -84,7 +86,7 @@ canvas {
 }
 
 /* ============================================================================
- * FIXED WEBGL CANVAS & LIGHTWEIGHT FALLBACK
+ * FIXED WEBGL CANVAS (DESKTOP) & MOBILE-FIRST LIGHTWEIGHT CSS FALLBACK
  * ============================================================================ */
 #webgl-canvas {
   position: fixed;
@@ -103,7 +105,7 @@ canvas {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at 20% 20%, #1c130c 0%, #090807 68%);
+  background: radial-gradient(circle at 75% 18%, #162a45 0%, #0b1220 62%, #070d18 100%);
 }
 
 html.webgl-fallback #webgl-canvas {
@@ -118,22 +120,22 @@ html.webgl-fallback #webgl-fallback-bg {
   position: absolute;
   border-radius: 50%;
   filter: blur(110px);
-  opacity: 0.42;
+  opacity: 0.34;
   animation: fallbackFloat 18s ease-in-out infinite alternate;
 }
 
-.fallback-orb--amber {
-  width: 48vw;
-  height: 48vw;
-  top: -10vw;
-  right: -8vw;
+.fallback-orb--aqua {
+  width: 52vw;
+  height: 52vw;
+  top: -12vw;
+  right: -10vw;
   background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
 }
 
-.fallback-orb--copper {
-  width: 42vw;
-  height: 42vw;
-  bottom: -12vw;
+.fallback-orb--teal {
+  width: 44vw;
+  height: 44vw;
+  bottom: -14vw;
   left: -10vw;
   background: radial-gradient(circle, var(--accent-copper) 0%, transparent 72%);
   animation-delay: -6s;
@@ -144,11 +146,11 @@ html.webgl-fallback #webgl-fallback-bg {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(-4vw, 4vh, 0) scale(1.12);
+    transform: translate3d(-3vw, 3vh, 0) scale(1.08);
   }
 }
 
-/* Main scroll layer sits above the fixed WebGL canvas */
+/* Main scroll layer sits above fixed WebGL / fallback background */
 #smooth-content {
   position: relative;
   z-index: 2;
@@ -174,9 +176,9 @@ html.webgl-fallback #webgl-fallback-bg {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-amber);
+  color: var(--accent);
 }
 
 h1,
@@ -199,12 +201,11 @@ p {
   will-change: transform, opacity;
 }
 
-/* Media frames: soft dark gradient placeholder while loading,
-   per-frame fallback to plain <img> if WebGL texture is unavailable */
+/* Media frames: dark navy placeholder gradient while loading */
 .media-frame {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1d1612 0%, #100c09 55%, #19120d 100%);
+  background: linear-gradient(135deg, #132138 0%, #0b1220 55%, #0e1b30 100%);
 }
 
 .media-frame::before {
@@ -214,7 +215,7 @@ p {
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(240, 179, 106, 0.08) 48%,
+    rgba(79, 209, 197, 0.1) 48%,
     transparent 76%
   );
   transform: translateX(-100%);
@@ -245,7 +246,7 @@ p {
 }
 
 .media-frame:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .hover-ripple-canvas {
@@ -271,11 +272,11 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.78rem 1.35rem;
+  padding: 0.82rem 1.45rem;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   transition:
     background-color 0.35s var(--ease-power3),
@@ -287,20 +288,20 @@ p {
 
 .btn--outline {
   border: 1px solid var(--border-subtle);
-  background: rgba(18, 15, 13, 0.48);
+  background: rgba(16, 26, 46, 0.56);
   backdrop-filter: blur(10px);
   color: var(--text-primary);
 }
 
 .btn--outline:hover {
-  border-color: var(--accent-amber);
-  background: rgba(226, 135, 53, 0.14);
+  border-color: var(--accent);
+  background: rgba(79, 209, 197, 0.14);
 }
 
 .btn--solid {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #090807;
+  color: #07101c;
 }
 
 .btn--solid:hover {
@@ -311,22 +312,7 @@ p {
 
 .btn--large {
   padding: 1.05rem 2.1rem;
-  font-size: 0.92rem;
-}
-
-.btn--hero-cta {
-  padding: 1.35rem 2.9rem;
-  border: 1px solid var(--border-accent);
-  background: linear-gradient(135deg, rgba(226, 135, 53, 0.2), rgba(184, 93, 40, 0.1));
-  color: var(--text-primary);
-  font-size: 0.96rem;
-  backdrop-filter: blur(12px);
-}
-
-.btn--hero-cta:hover {
-  background: var(--accent);
-  color: #090807;
-  box-shadow: 0 0 42px var(--accent-glow);
+  font-size: 0.9rem;
 }
 
 .magnetic-btn__inner {
@@ -362,11 +348,11 @@ p {
   z-index: 140;
   padding: 0.45rem 0.75rem;
   border-radius: 8px;
-  background: rgba(9, 8, 7, 0.86);
+  background: rgba(11, 18, 32, 0.88);
   border: 1px solid var(--border-accent);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--accent-amber);
+  color: var(--accent);
   pointer-events: none;
 }

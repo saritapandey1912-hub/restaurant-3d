@@ -1,150 +1,12 @@
 /**
- * Procedural Culinary & Architectural Artwork Generator
+ * Procedural Dental Editorial Artwork Generator
  * ----------------------------------------------------------------------------
- * Generates high-contrast, studio-lit fine-dining visuals on offscreen canvases
- * so the site renders richly out of the box without external image dependencies.
- * Replace `image: null` in `src/config/restaurant.js` with your real `.webp`
- * or `.jpg` paths whenever photography is ready.
+ * Generates minimalist, deep-navy (#0B1220) and aqua (#4FD1C5) visual cards
+ * on offscreen canvases so every treatment card and doctor placeholder renders
+ * sharply with zero external stock-photo dependencies.
  */
 
-export function createDishArtworkDataUrl(dish, index = 0) {
-  const width = 960;
-  const height = 720;
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-
-  const { primary, secondary, highlight } = dish.palette || {
-    primary: '#e28735',
-    secondary: '#1d1410',
-    highlight: '#f5cfa0',
-  };
-
-  // Moody table backdrop
-  const bg = ctx.createRadialGradient(width * 0.45, height * 0.4, 40, width * 0.5, height * 0.5, width * 0.72);
-  bg.addColorStop(0, secondary);
-  bg.addColorStop(0.65, '#0d0b0a');
-  bg.addColorStop(1, '#060504');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
-
-  // Soft studio spotlight sweep
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
-  const spot = ctx.createRadialGradient(width * 0.36, height * 0.32, 10, width * 0.42, height * 0.38, width * 0.48);
-  spot.addColorStop(0, `${primary}44`);
-  spot.addColorStop(0.5, `${primary}14`);
-  spot.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = spot;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
-
-  // Hand-thrown dark ceramic plate
-  const cx = width * 0.5;
-  const cy = height * 0.52;
-  const plateRadius = 235;
-
-  // Plate shadow
-  ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.68)';
-  ctx.beginPath();
-  ctx.ellipse(cx + 18, cy + 28, plateRadius * 1.04, plateRadius * 0.94, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // Outer rim
-  const rimGrad = ctx.createLinearGradient(cx - plateRadius, cy - plateRadius, cx + plateRadius, cy + plateRadius);
-  rimGrad.addColorStop(0, '#2a2420');
-  rimGrad.addColorStop(0.5, '#151210');
-  rimGrad.addColorStop(1, '#0c0a09');
-  ctx.fillStyle = rimGrad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, plateRadius, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.strokeStyle = `${highlight}38`;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Inner well
-  const wellGrad = ctx.createRadialGradient(cx - 45, cy - 45, 16, cx, cy, plateRadius * 0.72);
-  wellGrad.addColorStop(0, '#201a16');
-  wellGrad.addColorStop(1, '#0b0908');
-  ctx.fillStyle = wellGrad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, plateRadius * 0.74, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Saffron / reduction sauce swirl
-  ctx.save();
-  ctx.strokeStyle = primary;
-  ctx.lineWidth = 14 + (index % 3) * 4;
-  ctx.lineCap = 'round';
-  ctx.globalAlpha = 0.86;
-  ctx.beginPath();
-  for (let i = 0; i <= 42; i++) {
-    const t = i / 42;
-    const angle = t * Math.PI * 2.1 + index * 0.9;
-    const r = 42 + Math.sin(t * Math.PI) * 78;
-    const px = cx + Math.cos(angle) * r;
-    const py = cy + Math.sin(angle) * r * 0.85;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-  ctx.restore();
-
-  // Hero plated sculptural morsels
-  const pieces = 3 + (index % 3);
-  for (let p = 0; p < pieces; p++) {
-    const a = (p / pieces) * Math.PI * 2 + index * 0.55;
-    const dist = p === 0 ? 0 : 52 + (p % 2) * 18;
-    const px = cx + Math.cos(a) * dist;
-    const py = cy + Math.sin(a) * dist * 0.82;
-    const rx = p === 0 ? 54 : 34;
-    const ry = p === 0 ? 40 : 25;
-
-    ctx.save();
-    ctx.translate(px, py);
-    ctx.rotate(a * 0.4);
-    const morselGrad = ctx.createRadialGradient(-10, -10, 4, 0, 0, rx);
-    morselGrad.addColorStop(0, highlight);
-    morselGrad.addColorStop(0.55, primary);
-    morselGrad.addColorStop(1, '#26140c');
-    ctx.fillStyle = morselGrad;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Micro-oil droplets & gold leaf / spice dust
-  for (let d = 0; d < 28; d++) {
-    const angle = d * 2.399 + index;
-    const rad = 28 + ((d * 17) % 135);
-    const dx = cx + Math.cos(angle) * rad;
-    const dy = cy + Math.sin(angle) * rad * 0.88;
-    const size = d % 5 === 0 ? 5.5 : 2.2;
-    ctx.fillStyle = d % 3 === 0 ? highlight : primary;
-    ctx.globalAlpha = d % 5 === 0 ? 0.85 : 0.55;
-    ctx.beginPath();
-    ctx.arc(dx, dy, size, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-
-  // Editorial plate stamp in corner
-  ctx.fillStyle = 'rgba(243, 237, 228, 0.45)';
-  ctx.font = '500 18px monospace';
-  ctx.fillText(`COURSE ${dish.index}`, 42, 54);
-  ctx.fillStyle = `${highlight}99`;
-  ctx.fillText(dish.course, 42, height - 42);
-
-  return canvas.toDataURL('image/jpeg', 0.88);
-}
-
-export function createGalleryArtworkDataUrl(item, index = 0) {
+export function createTreatmentArtworkDataUrl(treatment, index = 0) {
   const width = 900;
   const height = 1080;
   const canvas = document.createElement('canvas');
@@ -152,149 +14,220 @@ export function createGalleryArtworkDataUrl(item, index = 0) {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  const { primary, secondary, highlight } = item.palette || {
-    primary: '#e28735',
-    secondary: '#14100d',
-    highlight: '#f3d1a2',
-  };
-
-  // Architectural wall & warm candlelight gradient
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#090807');
-  bg.addColorStop(0.5, secondary);
-  bg.addColorStop(1, '#060504');
+  // Deep navy studio backdrop
+  const bg = ctx.createRadialGradient(
+    width * 0.5,
+    height * 0.36,
+    30,
+    width * 0.5,
+    height * 0.48,
+    width * 0.78
+  );
+  bg.addColorStop(0, '#13243f');
+  bg.addColorStop(0.55, '#0b1220');
+  bg.addColorStop(1, '#070c16');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
-  // Architectural vertical slats / cedar louvers
+  // Soft aqua ambient glow
   ctx.save();
-  const slatCount = 14 + (index % 4) * 3;
-  for (let i = 0; i < slatCount; i++) {
-    const x = (i / slatCount) * width;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 225, 190, 0.03)' : 'rgba(0, 0, 0, 0.25)';
-    ctx.fillRect(x, 0, width / slatCount / 2, height);
+  ctx.globalCompositeOperation = 'screen';
+  const glow = ctx.createRadialGradient(
+    width * 0.5,
+    height * 0.44,
+    10,
+    width * 0.5,
+    height * 0.44,
+    width * 0.46
+  );
+  glow.addColorStop(0, 'rgba(79, 209, 197, 0.28)');
+  glow.addColorStop(0.55, 'rgba(79, 209, 197, 0.08)');
+  glow.addColorStop(1, 'rgba(11, 18, 32, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+
+  // Subtle architectural grid lines
+  ctx.strokeStyle = 'rgba(241, 245, 249, 0.06)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 6; i++) {
+    const y = (height / 6) * i;
+    ctx.beginPath();
+    ctx.moveTo(48, y);
+    ctx.lineTo(width - 48, y);
+    ctx.stroke();
+  }
+
+  const cx = width * 0.5;
+  const cy = height * 0.47;
+
+  // Motif per treatment discipline (pure geometric clinical abstraction)
+  ctx.save();
+  ctx.strokeStyle = '#4FD1C5';
+  ctx.lineCap = 'round';
+
+  if (treatment.motif === 'whitening') {
+    // Radiating enamel light halos & soft pearl core
+    for (let r = 80; r <= 260; r += 45) {
+      ctx.globalAlpha = 1 - (r - 60) / 260;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    const core = ctx.createRadialGradient(cx - 24, cy - 28, 12, cx, cy, 115);
+    core.addColorStop(0, '#ffffff');
+    core.addColorStop(0.55, '#b2f5ea');
+    core.addColorStop(1, 'rgba(79, 209, 197, 0.12)');
+    ctx.globalAlpha = 0.95;
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 110, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (treatment.motif === 'aligners') {
+    // Paired orthodontic parabolic aligner arches
+    for (let i = 0; i < 5; i++) {
+      ctx.globalAlpha = 0.25 + i * 0.16;
+      ctx.lineWidth = i === 4 ? 3 : 1.5;
+      const offset = (i - 2) * 34;
+      ctx.beginPath();
+      ctx.moveTo(cx - 220, cy + 120 + offset);
+      ctx.quadraticCurveTo(cx, cy - 220 + offset, cx + 220, cy + 120 + offset);
+      ctx.stroke();
+    }
+  } else if (treatment.motif === 'implants') {
+    // Clean geometric crown silhouette over stepped titanium fixture lines
+    ctx.globalAlpha = 0.92;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(cx - 92, cy - 190, 184, 150, [56, 56, 26, 26]);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(79, 209, 197, 0.14)';
+    ctx.fill();
+
+    for (let s = 0; s < 6; s++) {
+      const y = cy - 10 + s * 36;
+      const halfW = 58 - s * 6;
+      ctx.globalAlpha = 0.88 - s * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, y);
+      ctx.lineTo(cx + halfW, y);
+      ctx.stroke();
+    }
+  } else if (treatment.motif === 'root-canal') {
+    // Precision microscopic target rings + tapered apex vectors
+    for (let c = 0; c < 4; c++) {
+      ctx.globalAlpha = 0.22 + c * 0.18;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 40, 42 + c * 48, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.95;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 195);
+    ctx.lineTo(cx, cy + 205);
+    ctx.stroke();
+  } else {
+    // Gentle balanced orb constellation for Kids Dentistry
+    const orbs = [
+      { x: cx, y: cy - 30, r: 92, alpha: 0.85 },
+      { x: cx - 135, y: cy + 85, r: 52, alpha: 0.55 },
+      { x: cx + 140, y: cy + 55, r: 64, alpha: 0.65 },
+    ];
+    orbs.forEach((orb) => {
+      const grad = ctx.createRadialGradient(
+        orb.x - orb.r * 0.3,
+        orb.y - orb.r * 0.3,
+        6,
+        orb.x,
+        orb.y,
+        orb.r
+      );
+      grad.addColorStop(0, '#f1f5f9');
+      grad.addColorStop(0.55, '#4fd1c5');
+      grad.addColorStop(1, 'rgba(11, 18, 32, 0.2)');
+      ctx.globalAlpha = orb.alpha;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
   }
   ctx.restore();
 
-  // Warm architectural arch & hearth glow
-  const archX = width * (0.45 + (index % 2) * 0.12);
-  const archY = height * 0.46;
-  const glow = ctx.createRadialGradient(archX, archY, 18, archX, archY, width * 0.56);
-  glow.addColorStop(0, `${highlight}66`);
-  glow.addColorStop(0.35, `${primary}35`);
-  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, width, height);
-
-  // Sculptural ring / pendant light silhouette
-  ctx.strokeStyle = `${highlight}55`;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(archX, archY - 40, 150 + index * 18, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = `${primary}88`;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.ellipse(archX, archY + 120, 220, 75, -0.14 + index * 0.08, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Table candle glow dots
-  for (let c = 0; c < 4; c++) {
-    const cx = width * (0.24 + c * 0.17);
-    const cy = height * (0.68 + ((c + index) % 2) * 0.06);
-    const cGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, 68);
-    cGlow.addColorStop(0, '#fff2d8');
-    cGlow.addColorStop(0.25, `${primary}aa`);
-    cGlow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = cGlow;
+  // Floating subtle light specks
+  for (let d = 0; d < 24; d++) {
+    const a = d * 2.399 + index;
+    const rad = 85 + ((d * 29) % 240);
+    const px = cx + Math.cos(a) * rad;
+    const py = cy + Math.sin(a) * rad;
+    ctx.fillStyle = d % 2 === 0 ? '#4FD1C5' : '#F1F5F9';
+    ctx.globalAlpha = 0.3 + (d % 4) * 0.12;
     ctx.beginPath();
-    ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+    ctx.arc(px, py, d % 4 === 0 ? 3.5 : 1.8, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.globalAlpha = 1;
 
-  ctx.fillStyle = 'rgba(243, 237, 228, 0.45)';
+  // Clinical stamp
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.58)';
   ctx.font = '500 18px monospace';
-  ctx.fillText(`0${index + 1} · ${item.title.toUpperCase()}`, 44, height - 48);
+  ctx.fillText(`DISCIPLINE ${treatment.index}`, 48, 62);
+  ctx.fillStyle = 'rgba(79, 209, 197, 0.85)';
+  ctx.fillText(treatment.category, 48, height - 48);
 
-  return canvas.toDataURL('image/jpeg', 0.88);
+  return canvas.toDataURL('image/png');
 }
 
-/**
- * Animated canvas culinary film reel used when `hero.reelVideoUrl` is null.
- */
-export class ProceduralReelPlayer {
-  constructor(canvas) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.rafId = null;
-    this.startTime = 0;
-  }
+export function createDoctorPlaceholderDataUrl() {
+  const width = 800;
+  const height = 960;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
 
-  start() {
-    this.stop();
-    this.canvas.width = 1280;
-    this.canvas.height = 720;
-    this.startTime = performance.now();
+  const bg = ctx.createLinearGradient(0, 0, width, height);
+  bg.addColorStop(0, '#122038');
+  bg.addColorStop(1, '#0b1220');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, width, height);
 
-    const draw = (now) => {
-      const t = (now - this.startTime) * 0.001;
-      const { width, height } = this.canvas;
-      const ctx = this.ctx;
+  // Subtle aqua studio light halo
+  const halo = ctx.createRadialGradient(
+    width * 0.5,
+    height * 0.38,
+    20,
+    width * 0.5,
+    height * 0.44,
+    width * 0.52
+  );
+  halo.addColorStop(0, 'rgba(79, 209, 197, 0.22)');
+  halo.addColorStop(1, 'rgba(11, 18, 32, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = '#090807';
-      ctx.fillRect(0, 0, width, height);
+  // Abstract silhouette emblem
+  ctx.strokeStyle = 'rgba(79, 209, 197, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(width * 0.5, height * 0.36, 92, 0, Math.PI * 2);
+  ctx.stroke();
 
-      // Animated ember & saffron light waves
-      for (let i = 0; i < 4; i++) {
-        const x = width * (0.5 + Math.cos(t * (0.35 + i * 0.12) + i) * 0.25);
-        const y = height * (0.5 + Math.sin(t * (0.42 + i * 0.09) + i * 1.4) * 0.2);
-        const grad = ctx.createRadialGradient(x, y, 10, x, y, 360);
-        grad.addColorStop(0, i % 2 === 0 ? 'rgba(226,135,53,0.42)' : 'rgba(184,93,40,0.3)');
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-      }
+  ctx.beginPath();
+  ctx.arc(width * 0.5, height * 0.72, 210, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.stroke();
 
-      // Rotating culinary ring motif
-      ctx.save();
-      ctx.translate(width / 2, height / 2);
-      ctx.rotate(t * 0.25);
-      ctx.strokeStyle = 'rgba(240, 179, 106, 0.5)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 220, 130, 0.2, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.rotate(Math.PI / 3);
-      ctx.strokeStyle = 'rgba(243, 237, 228, 0.22)';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 240, 145, -0.2, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+  ctx.font = '500 20px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('[DOCTOR PORTRAIT PLACEHOLDER]', width * 0.5, height - 86);
+  ctx.fillStyle = 'rgba(79, 209, 197, 0.85)';
+  ctx.font = '400 15px monospace';
+  ctx.fillText('REPLACE WITH VERIFIED CLINICAL PHOTO', width * 0.5, height - 54);
 
-      // Chapter title cycle
-      const chapters = [
-        'I · LIVE OAK EMBER',
-        'II · COASTAL FERMENTATION',
-        'III · SAFFRON & SMOKE',
-        'IV · TWENTY-EIGHT SEATS NIGHTLY',
-      ];
-      const idx = Math.floor(t / 3) % chapters.length;
-      ctx.fillStyle = 'rgba(243, 237, 228, 0.9)';
-      ctx.font = '400 44px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(chapters[idx], width / 2, height / 2 + 14);
-
-      this.rafId = requestAnimationFrame(draw);
-    };
-
-    this.rafId = requestAnimationFrame(draw);
-  }
-
-  stop() {
-    if (this.rafId) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
-    }
-  }
+  return canvas.toDataURL('image/png');
 }

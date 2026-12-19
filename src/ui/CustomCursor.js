@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from '../utils/dom.js';
 
 /**
- * Fluid Sauce / Oil Blob Cursor (Driven by Single Main Loop)
+ * Aqua Light-Lens Custom Cursor (Driven by Single Main Loop)
  */
 export class CustomCursor {
   constructor() {

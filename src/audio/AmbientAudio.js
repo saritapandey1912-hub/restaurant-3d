@@ -1,12 +1,10 @@
-import { RESTAURANT_CONFIG } from '../config/restaurant.js';
+import { CLINIC_CONFIG } from '../config/clinic.js';
 
 /**
- * Ambient Audio Controller
+ * Ambient Audio Controller (OFF by default)
  * ----------------------------------------------------------------------------
- * Provides a soft, atmospheric dining-room soundscape via the Web Audio API
- * (warm low-pass drone + subtle glass chime overtones) with zero external file
- * dependencies. If `RESTAURANT_CONFIG.audio.ambientTrackUrl` is set, it plays
- * that audio file on loop instead.
+ * Remains completely muted and inactive on load. Starts a calm, soft Cmaj9
+ * clinic soundscape only when the user explicitly presses Play Sound.
  */
 export class AmbientAudio {
   constructor() {
@@ -18,6 +16,8 @@ export class AmbientAudio {
 
     this.toggleBtn = document.getElementById('sound-toggle');
     this.labelEl = document.getElementById('sound-toggle-label');
+
+    this._setState(false);
 
     if (this.toggleBtn) {
       this.toggleBtn.addEventListener('click', () => this.toggle());
@@ -33,7 +33,7 @@ export class AmbientAudio {
   }
 
   async play() {
-    const { ambientTrackUrl, masterVolume } = RESTAURANT_CONFIG.audio;
+    const { ambientTrackUrl, masterVolume } = CLINIC_CONFIG.audio;
 
     if (ambientTrackUrl) {
       if (!this.audioEl) {
@@ -55,7 +55,7 @@ export class AmbientAudio {
 
     if (!this.ctx) {
       this.ctx = new AudioCtx();
-      this._buildGenerativePad(masterVolume);
+      this._buildCalmPad();
     }
 
     if (this.ctx.state === 'suspended') {
@@ -85,33 +85,32 @@ export class AmbientAudio {
     this._setState(false);
   }
 
-  _buildGenerativePad(targetVolume) {
+  _buildCalmPad() {
     const ctx = this.ctx;
     this.masterGain = ctx.createGain();
     this.masterGain.gain.value = 0.0001;
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 420;
-    filter.Q.value = 0.8;
+    filter.frequency.value = 480;
+    filter.Q.value = 0.6;
 
     filter.connect(this.masterGain);
     this.masterGain.connect(ctx.destination);
 
-    // Warm D-minor 9th harmonic frequencies (low & unintrusive)
-    const freqs = [73.42, 110.0, 146.83, 174.61, 220.0];
+    // Gentle Cmaj9 frequencies
+    const freqs = [130.81, 164.81, 196.0, 246.94, 293.66];
     freqs.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const oscGain = ctx.createGain();
-      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+      osc.type = 'sine';
       osc.frequency.value = freq;
-      oscGain.gain.value = 0.14 / (idx + 1);
+      oscGain.gain.value = 0.12 / (idx + 1);
 
-      // Slow organic LFO shimmer on frequency
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
-      lfo.frequency.value = 0.08 + idx * 0.03;
-      lfoGain.gain.value = 0.6;
+      lfo.frequency.value = 0.06 + idx * 0.02;
+      lfoGain.gain.value = 0.4;
       lfo.connect(lfoGain);
       lfoGain.connect(osc.frequency);
 
@@ -121,28 +120,6 @@ export class AmbientAudio {
       lfo.start();
       this.nodes.push(osc, lfo);
     });
-
-    // Subtle warm room-air noise floor
-    const bufferSize = ctx.sampleRate * 2;
-    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    let lastOut = 0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      data[i] = (lastOut + 0.02 * white) / 1.02;
-      lastOut = data[i];
-      data[i] *= 0.25;
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = noiseBuffer;
-    noise.loop = true;
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.value = Math.min(0.08, targetVolume * 0.25);
-    noise.connect(noiseGain);
-    noiseGain.connect(filter);
-    noise.start();
-    this.nodes.push(noise);
   }
 
   _setState(playing) {
@@ -152,7 +129,7 @@ export class AmbientAudio {
       this.toggleBtn.setAttribute('aria-pressed', String(playing));
     }
     if (this.labelEl) {
-      this.labelEl.textContent = playing ? 'Mute Sound' : 'Play Sound';
+      this.labelEl.textContent = playing ? 'Mute Audio' : 'Ambient Audio Off';
     }
   }
 }

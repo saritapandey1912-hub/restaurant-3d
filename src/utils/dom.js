@@ -1,6 +1,9 @@
 import gsap from 'gsap';
-import { RESTAURANT_CONFIG } from '../config/restaurant.js';
-import { createDishArtworkDataUrl, createGalleryArtworkDataUrl } from './proceduralMedia.js';
+import { CLINIC_CONFIG } from '../config/clinic.js';
+import {
+  createDoctorPlaceholderDataUrl,
+  createTreatmentArtworkDataUrl,
+} from './proceduralMedia.js';
 
 export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +18,9 @@ export function detectWebGLSupport() {
     const canvas = document.createElement('canvas');
     return Boolean(
       window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+        (canvas.getContext('webgl2') ||
+          canvas.getContext('webgl') ||
+          canvas.getContext('experimental-webgl'))
     );
   } catch {
     return false;
@@ -23,13 +28,13 @@ export function detectWebGLSupport() {
 }
 
 /**
- * Hydrate all placeholder text, dishes, gallery cards, hours and contact details
- * from `src/config/restaurant.js`.
+ * Hydrate all clinic copy, treatments, doctor placeholders, technology cards,
+ * review placeholders, opening hours, Google Maps link & WhatsApp button.
  */
 export function populateContent() {
-  const cfg = RESTAURANT_CONFIG;
+  const cfg = CLINIC_CONFIG;
 
-  document.title = `${cfg.name} — Contemporary Fine Dining Experience`;
+  document.title = `${cfg.name} — Dental Clinic in New Delhi`;
 
   document.querySelectorAll('[data-brand-name]').forEach((el) => {
     el.textContent = cfg.name;
@@ -40,120 +45,144 @@ export function populateContent() {
     if (el && value !== undefined) el.textContent = value;
   };
 
+  // Hero
   setText('hero-eyebrow', cfg.hero.eyebrow);
+  setText('hero-coords', cfg.hero.locationBadge);
   setText('hero-headline', cfg.hero.headline);
   setText('hero-subcopy', cfg.hero.subcopy);
   setText('hero-scroll-hint', cfg.hero.scrollHint);
 
-  setText('intro-eyebrow', cfg.intro.eyebrow);
-  setText('intro-headline', cfg.intro.headline);
-  setText('intro-body', cfg.intro.body);
+  // Treatments
+  setText('treatments-eyebrow', cfg.treatmentsSection.eyebrow);
+  setText('treatments-title', cfg.treatmentsSection.title);
+  setText('treatments-subtitle', cfg.treatmentsSection.subtitle);
 
-  setText('dishes-eyebrow', cfg.dishesSection.eyebrow);
-  setText('dishes-title', cfg.dishesSection.title);
-  setText('dishes-subtitle', cfg.dishesSection.subtitle);
-
-  setText('philosophy-eyebrow', cfg.philosophy.eyebrow);
-  setText('philosophy-headline', cfg.philosophy.headline);
-  setText('philosophy-body', cfg.philosophy.body);
-
-  setText('gallery-eyebrow', cfg.gallerySection.eyebrow);
-  setText('gallery-title', cfg.gallerySection.title);
-  setText('gallery-subtitle', cfg.gallerySection.subtitle);
-
-  setText('cta-eyebrow', cfg.cta.eyebrow);
-  setText('cta-headline', cfg.cta.headline);
-  setText('cta-subcopy', cfg.cta.subcopy);
-  const ctaBtnInner = document.querySelector('#cta-reserve-btn .magnetic-btn__inner');
-  if (ctaBtnInner) ctaBtnInner.textContent = cfg.cta.buttonLabel;
-
-  // Populate Philosophy Pillars
-  const pillarsEl = document.getElementById('philosophy-pillars');
-  if (pillarsEl) {
-    pillarsEl.innerHTML = cfg.philosophy.pillars
-      .map(
-        (pillar) => `
-        <div>
-          <dt>${pillar.label}</dt>
-          <dd>${pillar.value}</dd>
-        </div>`
-      )
-      .join('');
-  }
-
-  // Populate 6 Signature Dishes
-  const dishesTrack = document.getElementById('dishes-track');
-  if (dishesTrack) {
-    dishesTrack.innerHTML = cfg.dishes
-      .map((dish, idx) => {
-        const targetSrc = dish.image || createDishArtworkDataUrl(dish, idx);
-        const altText = dish.alt || `${dish.name} — ${dish.course}`;
+  const trackEl = document.getElementById('treatments-track');
+  if (trackEl) {
+    trackEl.innerHTML = cfg.treatments
+      .map((item, idx) => {
+        const src = createTreatmentArtworkDataUrl(item, idx);
         return `
-        <article class="dish-card" data-dish-index="${idx}" data-cursor="expand" data-cursor-text="TASTE">
+        <article class="treatment-card" data-treatment-index="${idx}" data-cursor="expand" data-cursor-text="CARE">
           <div
-            class="media-frame dish-card__media"
+            class="media-frame treatment-card__media"
             data-webgl-media
-            data-media-kind="dish"
-            data-media-id="${dish.id}"
-            data-media-src="${targetSrc}"
+            data-media-kind="treatment"
+            data-media-id="${item.id}"
+            data-media-src="${src}"
           >
             <img
-              src="${targetSrc}"
-              alt="${altText}"
+              src="${src}"
+              alt="${item.name} — ${item.category}"
               loading="lazy"
               decoding="async"
             />
           </div>
-          <div class="dish-card__body">
-            <div class="dish-card__meta">
-              <span class="eyebrow">${dish.course}</span>
-              <span class="dish-card__num">${dish.index} / 06</span>
+          <div class="treatment-card__body">
+            <div class="treatment-card__meta">
+              <span class="eyebrow">${item.category}</span>
+              <span class="treatment-card__num">${item.index} / 05</span>
             </div>
-            <h3 class="dish-card__name">${dish.name}</h3>
-            <p class="dish-card__desc">${dish.description}</p>
-            <p class="dish-card__notes">${dish.notes}</p>
+            <h3 class="treatment-card__name">${item.name}</h3>
+            <p class="treatment-card__desc">${item.description}</p>
+            <p class="treatment-card__notes">${item.notes}</p>
           </div>
         </article>`;
       })
       .join('');
   }
 
-  // Populate Ambience / Gallery Grid
-  const galleryGrid = document.getElementById('gallery-grid');
-  if (galleryGrid) {
-    galleryGrid.innerHTML = cfg.gallery
-      .map((item, idx) => {
-        const targetSrc = item.image || createGalleryArtworkDataUrl(item, idx);
-        const altText = item.alt || `${item.title} — ${item.caption}`;
-        return `
-        <figure class="gallery-card" data-gallery-index="${idx}" data-cursor="expand" data-cursor-text="VIEW">
-          <div
-            class="media-frame gallery-card__media"
-            data-webgl-media
-            data-media-kind="gallery"
-            data-media-id="${item.id}"
-            data-media-src="${targetSrc}"
-          >
-            <img
-              src="${targetSrc}"
-              alt="${altText}"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption class="gallery-card__info">
-            <span class="gallery-card__title">${item.title}</span>
-            <span class="gallery-card__caption">${item.caption}</span>
-          </figcaption>
-        </figure>`;
-      })
+  // Treatment select dropdown options inside booking form
+  const treatmentSelect = document.getElementById('book-treatment');
+  if (treatmentSelect) {
+    treatmentSelect.innerHTML =
+      cfg.treatments
+        .map((t) => `<option value="${t.value}">${t.name}</option>`)
+        .join('') + `<option value="General Check-up">General Check-up &amp; Consultation</option>`;
+  }
+
+  // Meet Dr. [Name]
+  setText('doctor-eyebrow', cfg.doctor.eyebrow);
+  setText('doctor-name', cfg.doctor.name);
+  setText('doctor-qualifications', cfg.doctor.qualifications);
+  setText('doctor-bio', cfg.doctor.bio);
+  setText('doctor-approach-title', cfg.doctor.approachTitle);
+  setText('doctor-approach-body', cfg.doctor.approachBody);
+
+  const doctorImg = document.getElementById('doctor-portrait-img');
+  if (doctorImg) {
+    doctorImg.src = createDoctorPlaceholderDataUrl();
+    doctorImg.alt = `${cfg.doctor.name} portrait placeholder`;
+  }
+
+  const highlightsEl = document.getElementById('doctor-highlights');
+  if (highlightsEl) {
+    highlightsEl.innerHTML = cfg.doctor.highlights
+      .map(
+        (item) => `
+        <div>
+          <dt>${item.label}</dt>
+          <dd>${item.value}</dd>
+        </div>`
+      )
       .join('');
   }
 
-  // Contact & Footer
-  setText('footer-tagline', cfg.tagline);
-  setText('footer-address-1', cfg.contact.addressLine1);
-  setText('footer-address-2', cfg.contact.addressLine2);
+  // Clinic Technology & Hygiene
+  setText('tech-eyebrow', cfg.technologySection.eyebrow);
+  setText('tech-title', cfg.technologySection.title);
+  setText('tech-subtitle', cfg.technologySection.body);
+
+  const techGrid = document.getElementById('tech-grid');
+  if (techGrid) {
+    techGrid.innerHTML = cfg.technologySection.items
+      .map(
+        (item) => `
+        <article class="tech-card">
+          <span class="eyebrow">${item.code}</span>
+          <h3 class="tech-card__title">${item.title}</h3>
+          <p class="tech-card__desc">${item.description}</p>
+        </article>`
+      )
+      .join('');
+  }
+
+  // Patient Reviews (Placeholders)
+  setText('reviews-eyebrow', cfg.reviewsSection.eyebrow);
+  setText('reviews-title', cfg.reviewsSection.title);
+  setText('reviews-subtitle', cfg.reviewsSection.subtitle);
+  setText('reviews-disclaimer', cfg.reviewsSection.disclaimer);
+
+  const reviewsGrid = document.getElementById('reviews-grid');
+  if (reviewsGrid) {
+    reviewsGrid.innerHTML = cfg.reviewsSection.items
+      .map(
+        (rev) => `
+        <article class="review-card">
+          <div>
+            <span class="eyebrow">${rev.tag}</span>
+            <p class="review-card__quote" style="margin-top: 1rem;">${rev.quote}</p>
+          </div>
+          <div class="review-card__author">
+            <strong>${rev.author}</strong>
+            <span>${rev.area}</span>
+          </div>
+        </article>`
+      )
+      .join('');
+  }
+
+  // Opening Hours & Location
+  const hoursEl = document.getElementById('clinic-hours-list');
+  if (hoursEl) {
+    hoursEl.innerHTML = cfg.hours
+      .map((h) => `<li><strong>${h.days}</strong><span>${h.time}</span></li>`)
+      .join('');
+  }
+
+  setText('clinic-address-1', cfg.contact.addressLine1);
+  setText('clinic-address-2', cfg.contact.addressLine2);
+
   document.querySelectorAll('[data-contact-address]').forEach((el) => {
     el.textContent = cfg.contact.addressLine1;
   });
@@ -161,37 +190,44 @@ export function populateContent() {
     el.textContent = cfg.contact.email;
   });
 
-  const phoneEl = document.getElementById('footer-phone');
+  const phoneEl = document.getElementById('clinic-phone-link');
   if (phoneEl) {
     phoneEl.textContent = cfg.contact.phone;
     phoneEl.href = `tel:${cfg.contact.phone.replace(/[^+\d]/g, '')}`;
   }
-  const emailEl = document.getElementById('footer-email');
+
+  const emailEl = document.getElementById('clinic-email-link');
   if (emailEl) {
     emailEl.textContent = cfg.contact.email;
     emailEl.href = `mailto:${cfg.contact.email}`;
   }
 
-  const hoursEl = document.getElementById('footer-hours');
-  if (hoursEl) {
-    hoursEl.innerHTML = cfg.contact.hours
-      .map((h) => `<li><strong>${h.days}</strong><span>${h.time}</span></li>`)
-      .join('');
+  const mapIframe = document.getElementById('clinic-google-map');
+  if (mapIframe) {
+    mapIframe.src = cfg.contact.googleMapsEmbedUrl;
   }
 
-  const socialsEl = document.getElementById('footer-socials');
-  if (socialsEl) {
-    socialsEl.innerHTML = cfg.contact.socials
-      .map((s) => `<a href="${s.href}" data-cursor="expand" data-cursor-text="OPEN">${s.label}</a>`)
-      .join('');
+  const mapDirectLink = document.getElementById('clinic-map-direct');
+  if (mapDirectLink) {
+    mapDirectLink.href = cfg.contact.googleMapsDirectUrl;
   }
 
+  // Booking Section
+  setText('booking-eyebrow', cfg.booking.eyebrow);
+  setText('booking-title', cfg.booking.headline);
+  setText('booking-subcopy', cfg.booking.subcopy);
+
+  // Floating WhatsApp Button
+  const waBtn = document.getElementById('whatsapp-fab');
+  if (waBtn) {
+    const msg = encodeURIComponent(cfg.contact.whatsappMessage);
+    waBtn.href = `https://wa.me/${cfg.contact.whatsappDigits}?text=${msg}`;
+  }
+
+  setText('footer-tagline', cfg.tagline);
   setText('footer-year', String(new Date().getFullYear()));
 }
 
-/**
- * Splits `[data-split="words"]` headlines into masked word spans for clean scroll reveals.
- */
 export function splitHeadlineWords() {
   document.querySelectorAll('[data-split="words"]').forEach((el) => {
     const raw = el.textContent.trim();
@@ -206,9 +242,6 @@ export function splitHeadlineWords() {
   });
 }
 
-/**
- * Track image load completion for soft dark gradient loading placeholder.
- */
 export function initLazyImages() {
   document.querySelectorAll('.media-frame img').forEach((img) => {
     const frame = img.closest('.media-frame');
@@ -223,15 +256,12 @@ export function initLazyImages() {
   });
 }
 
-/**
- * Magnetic attraction on buttons for fine pointers (respects reduced motion).
- */
 export function initMagneticButtons() {
   if (prefersReducedMotion() || window.matchMedia('(pointer: coarse)').matches) return;
 
   document.querySelectorAll('.magnetic-btn').forEach((btn) => {
     const inner = btn.querySelector('.magnetic-btn__inner');
-    const strength = 0.28;
+    const strength = 0.24;
 
     btn.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -253,38 +283,28 @@ export function initMagneticButtons() {
   });
 }
 
-/**
- * Tactile 3D perspective tilt + specular glare sheen on dish cards (desktop fine pointer).
- */
 export function initCardTilt() {
   if (prefersReducedMotion() || window.matchMedia('(pointer: coarse)').matches) return;
 
-  document.querySelectorAll('.dish-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
+  document.querySelectorAll('.treatment-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
-      const rotY = (nx - 0.5) * 9;
-      const rotX = (0.5 - ny) * 9;
-
-      card.style.setProperty('--sheen-x', `${(nx * 100).toFixed(1)}%`);
-      card.style.setProperty('--sheen-y', `${(ny * 100).toFixed(1)}%`);
-
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
       gsap.to(card, {
-        rotateX: rotX,
-        rotateY: rotY,
-        transformPerspective: 900,
+        rotateY: nx * 5,
+        rotateX: -ny * 4,
         duration: 0.45,
         ease: 'power3.out',
+        transformPerspective: 900,
       });
     });
 
-    card.addEventListener('pointerleave', () => {
+    card.addEventListener('mouseleave', () => {
       gsap.to(card, {
-        rotateX: 0,
         rotateY: 0,
-        duration: 0.65,
+        rotateX: 0,
+        duration: 0.6,
         ease: 'expo.out',
       });
     });

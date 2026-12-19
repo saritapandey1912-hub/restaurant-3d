@@ -103,8 +103,8 @@ export class HoverRippleLayer {
           float b = texture2D(uTexture, clamp(distortedUv - vec2(shift, 0.0), 0.001, 0.999)).b;
 
           vec3 color = vec3(r, g, b);
-          float glow = exp(-dist * 5.0) * 0.1 * uHover;
-          color += vec3(0.94, 0.62, 0.28) * glow;
+          float glow = exp(-dist * 5.0) * 0.12 * uHover;
+          color += vec3(0.31, 0.82, 0.77) * glow;
 
           gl_FragColor = vec4(color, uHover);
         }
@@ -119,7 +119,7 @@ export class HoverRippleLayer {
   _bindFrames() {
     const frames = Array.from(document.querySelectorAll('[data-webgl-media]'));
     frames.forEach((frame) => {
-      const host = frame.closest('.dish-card, .gallery-card') || frame;
+      const host = frame.closest('.treatment-card') || frame;
       const src = frame.dataset.mediaSrc;
 
       host.addEventListener('pointerenter', async (e) => {
