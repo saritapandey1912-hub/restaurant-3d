@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[CLINIC NAME] — Dental Clinic in New Delhi</title>
+    <meta
+      name="description"
+      content="[CLINIC NAME] provides modern clinical, restorative, orthodontic, and paediatric dental care in New Delhi."
+    />
+    <meta name="theme-color" content="#0B1220" />
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="[CLINIC NAME] — Dental Clinic in New Delhi" />
+    <meta
+      property="og:description"
+      content="Precision dentistry shaped with quiet clarity. Teeth whitening, braces & aligners, implants, root canal care, and kids dentistry in New Delhi."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Typography: Inter Tight + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Replace placeholders before deployment) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "[CLINIC NAME]",
+        "telephone": "+91-98XXX-XXXXX",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[Clinic Suite / Plot No., Street Name Placeholder]",
+          "addressLocality": "New Delhi",
+          "addressRegion": "Delhi",
+          "postalCode": "1100XX",
+          "addressCountry": "IN"
+        },
+        "openingHours": ["Mo-Sa 10:00-19:30"]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Bh88PEOJ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-CRMn2GDj.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BkAauUfN.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-PekP82er.css">
+  </head>
+  <body>
+    <!-- =================================================================== -->
+    <!-- 1. FIXED WEBGL CANVAS (DESKTOP) & MOBILE-FIRST LIGHTWEIGHT FALLBACK -->
+    <!-- =================================================================== -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+    <div id="webgl-fallback-bg" aria-hidden="true">
+      <div class="fallback-orb fallback-orb--aqua"></div>
+      <div class="fallback-orb fallback-orb--teal"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. PRELOADER (0 TO 100%)                                             -->
+    <!-- =================================================================== -->
+    <div id="preloader" role="status" aria-live="polite" aria-label="Loading dental practice website">
+      <div class="preloader__inner">
+        <div class="preloader__emblem" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+            <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+            <circle
+              class="preloader__ring"
+              cx="40"
+              cy="40"
+              r="36"
+              stroke="var(--accent)"
+              stroke-width="1.5"
+              stroke-dasharray="226.2"
+              stroke-dashoffset="226.2"
+            />
+            <!-- Abstract minimalist tooth emblem -->
+            <path
+              d="M27 28C27 21.5 32 19 36.5 21.2C38.7 22.3 41.3 22.3 43.5 21.2C48 19 53 21.5 53 28C53 35.5 49.5 40 48.2 48.5C47.5 53.5 46 58 43.5 58C41.2 58 41 49.5 40 49.5C39 49.5 38.8 58 36.5 58C34 58 32.5 53.5 31.8 48.5C30.5 40 27 35.5 27 28Z"
+              stroke="var(--accent)"
+              stroke-width="1.8"
+              fill="rgba(79, 209, 197, 0.14)"
+            />
+          </svg>
+        </div>
+        <p class="preloader__brand" data-brand-name>[CLINIC NAME]</p>
+        <div class="preloader__meta">
+          <span class="preloader__label">NEW DELHI · DENTAL PRACTICE</span>
+          <span class="preloader__counter" id="preloader-counter">000%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. FULLSCREEN SECTION WIPE TRANSITION OVERLAY                        -->
+    <!-- =================================================================== -->
+    <div id="page-wipe" aria-hidden="true">
+      <div class="page-wipe__panel"></div>
+      <canvas id="transition-overlay"></canvas>
+      <div class="page-wipe__label" id="page-wipe-label">[CLINIC NAME]</div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. CUSTOM CURSOR (DESKTOP FINE POINTERS ONLY)                        -->
+    <!-- =================================================================== -->
+    <div id="custom-cursor" aria-hidden="true">
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__trail-dot"></div>
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring">
+        <span class="cursor__text"></span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 5. MINIMAL FIXED HEADER                                              -->
+    <!-- =================================================================== -->
+    <header class="site-header" id="site-header">
+      <a
+        href="#hero"
+        class="site-logo"
+        data-nav-target="#hero"
+        data-nav-title="Home"
+        data-cursor="expand"
+        data-cursor-text="TOP"
+      >
+        <span class="site-logo__mark" aria-hidden="true"></span>
+        <span class="site-logo__text" data-brand-name>[CLINIC NAME]</span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Ambient audio explicitly OFF by default -->
+        <button
+          type="button"
+          class="sound-toggle"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Toggle ambient clinic audio"
+          data-cursor="expand"
+          data-cursor-text="AUDIO"
+        >
+          <span class="sound-toggle__bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="sound-toggle__label" id="sound-toggle-label">Ambient Audio Off</span>
+        </button>
+
+        <a
+          href="#booking"
+          class="btn btn--outline magnetic-btn"
+          id="header-book-btn"
+          data-nav-target="#booking"
+          data-nav-title="Book Appointment"
+          data-cursor="expand"
+          data-cursor-text="BOOK"
+        >
+          <span class="magnetic-btn__inner">Book Appointment</span>
+        </a>
+
+        <button
+          type="button"
+          class="btn btn--solid magnetic-btn"
+          id="menu-toggle-btn"
+          aria-expanded="false"
+          aria-controls="menu-overlay"
+          data-cursor="expand"
+          data-cursor-text="MENU"
+        >
+          <span class="magnetic-btn__inner">
+            <span class="menu-toggle__label">Menu</span>
+            <span class="menu-toggle__dots" aria-hidden="true"><i></i><i></i></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Right-Edge Chapter Navigation Rail (Desktop) -->
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Clinic Sections">
+      <a href="#hero" data-chapter-link="#hero" class="is-active" data-cursor="expand" data-cursor-text="01"><span>01 · Hero</span></a>
+      <a href="#treatments" data-chapter-link="#treatments" data-cursor="expand" data-cursor-text="02"><span>02 · Treatments</span></a>
+      <a href="#doctor" data-chapter-link="#doctor" data-cursor="expand" data-cursor-text="03"><span>03 · Meet Doctor</span></a>
+      <a href="#technology" data-chapter-link="#technology" data-cursor="expand" data-cursor-text="04"><span>04 · Tech &amp; Hygiene</span></a>
+      <a href="#reviews" data-chapter-link="#reviews" data-cursor="expand" data-cursor-text="05"><span>05 · Reviews</span></a>
+      <a href="#hours-location" data-chapter-link="#hours-location" data-cursor="expand" data-cursor-text="06"><span>06 · Hours &amp; Map</span></a>
+      <a href="#booking" data-chapter-link="#booking" data-cursor="expand" data-cursor-text="07"><span>07 · Book Visit</span></a>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- 6. FULLSCREEN MENU OVERLAY                                           -->
+    <!-- =================================================================== -->
+    <nav
+      id="menu-overlay"
+      class="menu-overlay"
+      aria-label="Primary Navigation"
+      aria-hidden="true"
+    >
+      <div class="menu-overlay__backdrop"></div>
+      <div class="menu-overlay__content">
+        <div class="menu-overlay__top">
+          <span class="eyebrow">NAVIGATION · <span data-brand-name>[CLINIC NAME]</span></span>
+          <button
+            type="button"
+            class="btn btn--outline magnetic-btn"
+            id="menu-close-btn"
+            aria-label="Close navigation menu"
+            data-cursor="expand"
+            data-cursor-text="CLOSE"
+          >
+            <span class="magnetic-btn__inner">Close</span>
+          </button>
+        </div>
+
+        <ul class="menu-overlay__links" id="menu-links">
+          <li>
+            <a href="#hero" data-nav-target="#hero" data-nav-title="Home" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">01</span>
+              <span class="menu-link__text">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#treatments" data-nav-target="#treatments" data-nav-title="Treatments" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">02</span>
+              <span class="menu-link__text">Treatments</span>
+            </a>
+          </li>
+          <li>
+            <a href="#doctor" data-nav-target="#doctor" data-nav-title="Meet Dr. [Name]" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">03</span>
+              <span class="menu-link__text">Meet Dr. [Name]</span>
+            </a>
+          </li>
+          <li>
+            <a href="#technology" data-nav-target="#technology" data-nav-title="Technology & Hygiene" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">04</span>
+              <span class="menu-link__text">Tech &amp; Hygiene</span>
+            </a>
+          </li>
+          <li>
+            <a href="#reviews" data-nav-target="#reviews" data-nav-title="Patient Reviews" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">05</span>
+              <span class="menu-link__text">Patient Reviews</span>
+            </a>
+          </li>
+          <li>
+            <a href="#hours-location" data-nav-target="#hours-location" data-nav-title="Hours & Location" data-cursor="expand" data-cursor-text="GO">
+              <span class="menu-link__num">06</span>
+              <span class="menu-link__text">Hours &amp; Location</span>
+            </a>
+          </li>
+          <li>
+            <a href="#booking" data-nav-target="#booking" data-nav-title="Book Appointment" data-cursor="expand" data-cursor-text="BOOK">
+              <span class="menu-link__num">07</span>
+              <span class="menu-link__text">Book Appointment</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="menu-overlay__footer">
+          <div>
+            <span class="eyebrow">CLINIC ADDRESS</span>
+            <p data-contact-address>[Clinic Suite / Plot No., Street Name Placeholder]</p>
+          </div>
+          <div>
+            <span class="eyebrow">CLINIC HOURS</span>
+            <p>Mon–Sat · [10:00 AM – 7:30 PM Placeholder]</p>
+          </div>
+          <div>
+            <span class="eyebrow">APPOINTMENTS</span>
+            <p data-contact-email>care@clinic-placeholder.in</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- 7. MAIN SCROLLABLE DENTAL CLINIC EXPERIENCE                          -->
+    <!-- =================================================================== -->
+    <main id="smooth-content">
+      <!-- SECTION 1: HERO -->
+      <section class="section section--hero" id="hero">
+        <div class="container hero__container">
+          <div class="hero__top-meta">
+            <span class="eyebrow" id="hero-eyebrow">NEW DELHI · CLINICAL &amp; RESTORATIVE DENTISTRY</span>
+            <span class="eyebrow hero__coords" id="hero-coords">NEW DELHI · 28.6139° N, 77.2090° E</span>
+          </div>
+
+          <div class="hero__center">
+            <h1 class="hero__headline" id="hero-headline">
+              Precision dentistry shaped with quiet clarity
+            </h1>
+            <p class="hero__subcopy" id="hero-subcopy">
+              Calm, evidence-guided dental care in New Delhi—from digital aligner planning and enamel whitening to microscopic endodontics and child-friendly visits.
+            </p>
+            <div class="hero__cta-row">
+              <a
+                href="#booking"
+                class="btn btn--solid btn--large magnetic-btn"
+                data-nav-target="#booking"
+                data-nav-title="Book Appointment"
+                data-cursor="expand"
+                data-cursor-text="BOOK"
+              >
+                <span class="magnetic-btn__inner">Book Appointment</span>
+              </a>
+              <a
+                href="#treatments"
+                class="btn btn--outline btn--large magnetic-btn"
+                data-nav-target="#treatments"
+                data-nav-title="Treatments"
+                data-cursor="expand"
+                data-cursor-text="CARE"
+              >
+                <span class="magnetic-btn__inner">Explore Treatments</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Lightweight mobile / fallback abstract tooth sculpture visual -->
+          <div class="hero__fallback-visual" aria-hidden="true">
+            <div class="hero__fallback-halo"></div>
+            <svg viewBox="0 0 220 220" width="210" height="210" fill="none">
+              <defs>
+                <linearGradient id="toothGloss" x1="40" y1="30" x2="180" y2="195" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#B2F5EA" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#4FD1C5" stop-opacity="0.25" />
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="88" stroke="#4FD1C5" stroke-opacity="0.32" stroke-width="1" />
+              <circle cx="110" cy="110" r="68" stroke="#81E6D9" stroke-opacity="0.18" stroke-dasharray="4 6" stroke-width="1" />
+              <path
+                d="M72 78C72 56 89 47 101 55C107 59 113 59 119 55C131 47 148 56 148 78C148 103 136 118 132 146C129 164 124 176 117 176C111 176 111 151 110 151C109 151 109 176 103 176C96 176 91 164 88 146C84 118 72 103 72 78Z"
+                fill="url(#toothGloss)"
+                stroke="#81E6D9"
+                stroke-width="1.6"
+              />
+            </svg>
+          </div>
+
+          <div class="hero__bottom">
+            <span class="hero__mode-note">DELHI PRACTICE · BY APPOINTMENT</span>
+            <div class="scroll-hint" aria-hidden="true">
+              <span class="scroll-hint__line"><i></i></span>
+              <span class="eyebrow" id="hero-scroll-hint">Scroll to explore</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TREATMENTS -->
+      <section class="section section--treatments" id="treatments">
+        <div class="treatments__sticky-wrap" id="treatments-pin">
+          <div class="container treatments__header">
+            <div>
+              <span class="eyebrow" id="treatments-eyebrow">01 · TREATMENTS</span>
+              <h2 class="section__title" id="treatments-title" data-split="words">Five Focused Disciplines</h2>
+            </div>
+            <p class="section__subtitle" id="treatments-subtitle">
+              Tailored clinical protocols spanning preventive, restorative, orthodontic, and paediatric dental care.
+            </p>
+          </div>
+
+          <div class="treatments__viewport">
+            <div class="treatments__track" id="treatments-track">
+              <!-- Populated from src/config/clinic.js -->
+            </div>
+          </div>
+
+          <div class="container treatments__progress" aria-hidden="true">
+            <span class="eyebrow" id="treatment-active-label">01 / 05 · TEETH WHITENING</span>
+            <div class="treatments__progress-bar">
+              <div class="treatments__progress-fill" id="treatments-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MEET DR. [NAME] -->
+      <section class="section section--doctor" id="doctor">
+        <div class="container doctor__grid">
+          <div class="media-frame doctor__portrait">
+            <img
+              id="doctor-portrait-img"
+              alt="Clinician portrait placeholder"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="doctor__content">
+            <span class="eyebrow" id="doctor-eyebrow">02 · MEET THE CLINICIAN</span>
+            <h2 class="doctor__name" id="doctor-name" data-split="words">Dr. [Doctor Full Name]</h2>
+            <p class="doctor__quals" id="doctor-qualifications">
+              [BDS / MDS Specialty · Dental Council Reg. No. Placeholder]
+            </p>
+            <p class="doctor__bio" id="doctor-bio">
+              Replace this section with Dr. [Doctor Full Name]’s clinical background, university training, areas of daily practice in Delhi, and patient communication philosophy.
+            </p>
+
+            <h3 class="tech-card__title" id="doctor-approach-title" style="margin-top: 1.75rem;">
+              Calm, unhurried chairside communication
+            </h3>
+            <p class="doctor__bio" id="doctor-approach-body" style="margin-top: 0.6rem;">
+              Every consultation begins by walking through clear digital visuals of your scan or radiograph so treatment options, timelines, and alternatives are understood before any procedure begins.
+            </p>
+
+            <dl class="doctor__highlights" id="doctor-highlights">
+              <!-- Populated from src/config/clinic.js -->
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CLINIC TECHNOLOGY & HYGIENE -->
+      <section class="section section--technology" id="technology">
+        <div class="container">
+          <div class="tech__header">
+            <div>
+              <span class="eyebrow" id="tech-eyebrow">03 · CLINIC TECHNOLOGY &amp; HYGIENE</span>
+              <h2 class="section__title" id="tech-title" data-split="words">
+                Sterile Discipline &amp; Digital Clarity
+              </h2>
+            </div>
+            <p class="section__subtitle" id="tech-subtitle">
+              Designed around quiet clinical visibility and documented instrument sterilization between every patient chair change.
+            </p>
+          </div>
+
+          <div class="tech__grid" id="tech-grid">
+            <!-- Populated from src/config/clinic.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PATIENT REVIEWS -->
+      <section class="section section--reviews" id="reviews">
+        <div class="container">
+          <div class="reviews__header">
+            <div>
+              <span class="eyebrow" id="reviews-eyebrow">04 · PATIENT REVIEWS</span>
+              <h2 class="section__title" id="reviews-title" data-split="words">
+                Patient Feedback Placeholders
+              </h2>
+              <span class="reviews__notice" id="reviews-disclaimer">
+                Placeholder samples shown below — no unverified ratings or fabricated patient quotes.
+              </span>
+            </div>
+            <p class="section__subtitle" id="reviews-subtitle">
+              Replace these placeholder cards with verified Google or clinic feedback from real patients before publishing.
+            </p>
+          </div>
+
+          <div class="reviews__grid" id="reviews-grid">
+            <!-- Populated from src/config/clinic.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: OPENING HOURS & LOCATION WITH GOOGLE MAPS -->
+      <section class="section section--location" id="hours-location">
+        <div class="container location__grid">
+          <div class="location__card">
+            <div>
+              <span class="eyebrow">05 · OPENING HOURS &amp; LOCATION</span>
+              <h2 class="section__title" data-split="words">Visit the New Delhi Clinic</h2>
+            </div>
+
+            <div>
+              <span class="eyebrow">CLINIC HOURS</span>
+              <ul class="hours-list" id="clinic-hours-list">
+                <!-- Populated from src/config/clinic.js -->
+              </ul>
+            </div>
+
+            <div class="location__details">
+              <span class="eyebrow">ADDRESS &amp; CONTACT PLACEHOLDERS</span>
+              <p id="clinic-address-1">[Clinic Suite / Plot No., Street Name Placeholder]</p>
+              <p class="muted" id="clinic-address-2">[Neighbourhood, New Delhi 1100XX · Nearest Metro Placeholder]</p>
+              <p style="margin-top: 0.45rem;">
+                Phone: <a id="clinic-phone-link" href="tel:+919800000000" data-cursor="expand">+91-98XXX-XXXXX</a>
+              </p>
+              <p>
+                Email: <a id="clinic-email-link" href="mailto:care@clinic-placeholder.in" data-cursor="expand">care@clinic-placeholder.in</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe
+              id="clinic-google-map"
+              class="map-card__frame"
+              title="Clinic Location in New Delhi on Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <div class="map-card__footer">
+              <span>Placeholder New Delhi map pin — update coordinates in src/config/clinic.js</span>
+              <a
+                id="clinic-map-direct"
+                href="https://maps.google.com/?q=New+Delhi+Dental+Clinic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+                data-cursor="expand"
+                data-cursor-text="MAP"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: BOOK APPOINTMENT FORM (NETLIFY FORMS) -->
+      <section class="section section--booking" id="booking">
+        <div class="container">
+          <div class="booking__wrap">
+            <div class="booking__intro">
+              <span class="eyebrow" id="booking-eyebrow">06 · BOOK APPOINTMENT</span>
+              <h2 class="section__title" id="booking-title" data-split="words">
+                Schedule Your Visit
+              </h2>
+              <p class="booking__subcopy" id="booking-subcopy">
+                Submit your preferred treatment and time slot via Netlify Forms—our front desk confirms exact chair availability by phone or WhatsApp.
+              </p>
+            </div>
+
+            <form
+              class="booking-form"
+              id="appointment-form"
+              name="appointment-booking"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="appointment-booking" />
+              <p class="sr-only">
+                <label>Do not fill this out if you are human: <input name="bot-field" /></label>
+              </p>
+
+              <div class="booking-form__grid">
+                <div class="field">
+                  <label for="book-name">Full Name</label>
+                  <input
+                    id="book-name"
+                    type="text"
+                    name="name"
+                    placeholder="Patient Full Name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="book-phone">Phone Number</label>
+                  <input
+                    id="book-phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="+91 98XXX XXXXX"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="booking-form__grid">
+                <div class="field">
+                  <label for="book-treatment">Treatment</label>
+                  <select id="book-treatment" name="treatment" required>
+                    <option value="Teeth Whitening">Teeth Whitening</option>
+                    <option value="Braces & Aligners">Braces &amp; Aligners</option>
+                    <option value="Dental Implants">Dental Implants</option>
+                    <option value="Root Canal Care">Root Canal Care</option>
+                    <option value="Kids Dentistry">Kids Dentistry</option>
+                    <option value="General Check-up">General Check-up &amp; Consultation</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="book-time">Preferred Time</label>
+                  <select id="book-time" name="preferred-time" required>
+                    <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
+                    <option value="Afternoon (1:00 PM - 4:30 PM)">Afternoon (1:00 PM – 4:30 PM)</option>
+                    <option value="Evening (4:30 PM - 7:30 PM)">Evening (4:30 PM – 7:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="booking-form__actions">
+                <button
+                  type="submit"
+                  class="btn btn--solid btn--large magnetic-btn"
+                  id="booking-submit-btn"
+                  data-cursor="expand"
+                  data-cursor-text="SEND"
+                >
+                  <span class="magnetic-btn__inner">Request Appointment</span>
+                </button>
+                <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="section section--footer" id="footer">
+        <div class="container">
+          <div class="footer__bottom">
+            <div class="footer__brand-inline">
+              <strong data-brand-name>[CLINIC NAME]</strong>
+              <span class="muted" id="footer-tagline">Modern Clinical &amp; Cosmetic Dentistry in New Delhi</span>
+              <span class="muted">
+                &copy; <span id="footer-year">2026</span> <span data-brand-name>[CLINIC NAME]</span>. Replace all placeholder details prior to clinical launch.
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="back-to-top"
+              data-nav-target="#hero"
+              data-nav-title="Top"
+              data-cursor="expand"
+              data-cursor-text="TOP"
+            >
+              Back to Top &uarr;
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 8. FLOATING WHATSAPP BUTTON                                          -->
+    <!-- =================================================================== -->
+    <a
+      id="whatsapp-fab"
+      class="whatsapp-fab"
+      href="https://wa.me/919800000000"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message the clinic on WhatsApp"
+      data-cursor="expand"
+      data-cursor-text="CHAT"
+    >
+      <span class="whatsapp-fab__icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.6 15.8C17.37 16.45 16.25 17.04 15.72 17.12C15.22 17.19 14.59 17.22 13.9 17C13.48 16.87 12.94 16.69 12.25 16.39C9.35 15.14 7.45 12.22 7.31 12.03C7.17 11.84 6.13 10.46 6.13 9.03C6.13 7.6 6.88 6.9 7.14 6.61C7.4 6.32 7.71 6.25 7.9 6.25C8.09 6.25 8.28 6.25 8.45 6.26C8.63 6.27 8.87 6.19 9.1 6.75C9.35 7.35 9.95 8.78 10.02 8.93C10.09 9.08 10.14 9.25 10.04 9.44C9.94 9.63 9.89 9.75 9.75 9.91C9.61 10.07 9.45 10.27 9.33 10.39C9.19 10.53 9.05 10.68 9.21 10.95C9.37 11.22 9.92 12.12 10.74 12.85C11.79 13.79 12.68 14.08 12.95 14.22C13.22 14.36 13.38 14.34 13.54 14.15C13.7 13.96 14.23 13.34 14.42 13.06C14.61 12.78 14.8 12.83 15.05 12.92C15.3 13.01 16.66 13.68 16.94 13.82C17.22 13.96 17.4 14.03 17.47 14.15C17.54 14.27 17.54 14.85 17.6 15.8Z"
+          />
+        </svg>
+      </span>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- Tiny Performance Debug Overlay (?debug) -->
+    <div id="debug-overlay" class="debug-overlay" hidden aria-hidden="true"></div>
+
+  </body>
+</html>
